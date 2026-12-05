@@ -1,0 +1,48 @@
+/* L'ARTISANALE — Adaptation tablette, mobile et grands écrans */
+@media (min-width: 100em) {
+  html { font-size: 112.5%; }
+  :root { --maxw: 84rem; }
+}
+
+@media (max-width: 56.24em) {
+  :root { --hh: 4rem; }
+  .header-call { margin-left: auto; }
+  .logo { margin-right: 0; }
+  .burger { display: inline-flex; flex-direction: column; justify-content: center; gap: 5px; width: 3rem; height: 3rem; padding: 0 .7rem; background: var(--paper); border: 2px solid var(--espresso); border-radius: 50%; cursor: pointer; z-index: 3; }
+  .burger span { display: block; height: 2.5px; background: var(--espresso); border-radius: 2px; transition: transform .3s var(--ease), opacity .2s; }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+  .nav { position: fixed; inset: 0; z-index: 2; background: var(--ivory); padding: calc(var(--hh) + 1.5rem) var(--gutter) 2rem; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;
+    visibility: hidden; opacity: 0; transform: translateY(-1rem); transition: opacity .3s, transform .35s var(--ease), visibility 0s .35s; }
+  .nav.is-open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .nav ul { flex-direction: column; gap: .2rem; }
+  .nav a:not(.btn) { display: block; font: 600 clamp(2rem, 9vw, 2.8rem)/1.2 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; padding: .55rem 0; border-bottom: 1.5px dashed var(--kraft); background: none; }
+  .nav a[aria-current] { color: var(--terra); }
+  .nav__cta { display: grid; gap: .8rem; margin-top: 2rem; }
+  .logo__txt small { display: none; }
+
+  .hero { align-items: flex-start; }
+  .hero__art { right: -28vw; top: auto; bottom: -22vw; width: 96vw; transform: none; }
+  .stamp { left: 22%; bottom: 52%; width: 5.5rem; }
+  .hero__content { margin-left: 0; }
+  .history, .reviews, .contact, .hours-page, .band, .menu-cols { grid-template-columns: 1fr; }
+  .history__art { min-height: 24rem; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+  .footer__grid > :first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 40em) {
+  .header-call span { display: none; }
+  .header-call { width: 3rem; height: 3rem; padding: 0; border-radius: 50%; }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 9.5rem; gap: .75rem; }
+  .g1 { grid-column: span 2; grid-row: span 2; }
+  .g2, .g3, .g4, .g5, .g6, .g7 { grid-column: span 1; grid-row: span 1; }
+  .g7 { grid-column: span 2; }
+  .lightbox[open] { grid-template-columns: 1fr; padding: .7rem; }
+  .lb__prev, .lb__next { position: absolute; top: 40%; z-index: 2; }
+  .lb__prev { left: .4rem; } .lb__next { right: .4rem; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .map, .map iframe, .map__btn { min-height: 20rem; }
+}

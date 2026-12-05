@@ -1,47 +1,45 @@
-# L'Artisanale — site vitrine
+# Pizzeria L'Artisanale — site vitrine (Marseille 10)
 
-Site statique HTML / CSS / JavaScript, prêt pour GitHub Pages.
-
-## Structure
-
-- `index.html` : page d'accueil du site
-- `css/style.css` : styles et responsive design
-- `js/main.js` : navigation mobile, animations, année automatique
-- `js/data.js` : coordonnées et données faciles à modifier
-- `pages/` : mentions légales et confidentialité (modèles à compléter)
-- `assets/` : icône et ressources locales
+Site statique (HTML, CSS, JavaScript natif) prêt pour **GitHub Pages**. Aucun backend, aucun framework, aucune étape de build.
 
 ## Publication sur GitHub Pages
+1. Créez un dépôt GitHub (ex. `pizzeria-artisanale`) et envoyez-y **le contenu** de ce dossier (`index.html` doit être à la racine du dépôt).
+2. Dépôt > **Settings > Pages** > Source : *Deploy from a branch* > branche `main`, dossier `/ (root)` > Save.
+3. Au bout d'une minute, le site est en ligne sur `https://VOTRE-PSEUDO.github.io/NOM-DU-DEPOT/`.
+4. **Remplacez l'adresse de base** : cherchez `https://VOTRE-PSEUDO.github.io/pizzeria-artisanale/` dans toutes les pages `index.html`, `robots.txt` et `sitemap.xml`, et remplacez-la par votre vraie URL (ou votre nom de domaine). Cette étape conditionne le SEO et l'aperçu de partage.
+Tous les chemins sont relatifs : le site fonctionne dans un sous-répertoire comme à la racine d'un domaine.
 
-1. Créez un dépôt GitHub public, par exemple `pizzeria-artisanale`.
-2. Importez **tout le contenu** de ce dossier à la racine du dépôt (pas le dossier parent).
-3. Ouvrez `Settings` → `Pages`.
-4. Dans `Build and deployment`, choisissez `Deploy from a branch`.
-5. Sélectionnez `main` et `/ (root)`, puis `Save`.
-6. Après le déploiement, ouvrez l'URL affichée par GitHub Pages.
+## Structure
+```
+index.html                      accueil
+carte/index.html                la carte (rendue depuis js/data.js)
+notre-histoire/index.html       histoire
+horaires/index.html             horaires
+mentions-legales/ · politique-confidentialite/
+css/    style.css · responsive.css · animations.css
+js/     data.js (carte, horaires, galerie, avis) · art.js (illustrations SVG) · carte.js · menu.js (navigation) · main.js
+assets/ images/ (og-image.png, vos photos) · icons/favicon.svg · fonts/
+robots.txt · sitemap.xml · .nojekyll
+```
 
-## À vérifier avant publication
+## À confirmer par le propriétaire
+- **Carte** : recopiée depuis la photo fournie, qui était coupée en bas. Les lignes « (à compléter) » (Tartiflette, Di Buffala) ont une composition incomplète, et la carte compte sans doute d'autres pizzas. Anchois, Fromage, Moitié/Moitié et Thon/Mozzarella n'avaient pas de composition lisible. Tout s'édite dans `menu` de `js/data.js`. Les astérisques de la carte papier n'ont pas été repris : dites-moi ce qu'ils signifient.
+- **Horaires** : mardi au dimanche 11h–23h, fermé le lundi. À modifier dans `js/data.js` **et** dans `index.html` (JSON-LD) ; le pied de page est répété dans chaque page.
+- **Depuis 1990 et page « Notre histoire »** : textes rédigés d'après vos indications (ouverture en 1990, savoir-faire de la pâte et des fromages). Vérifiez qu'ils sont exacts : la mention de 1990 apparaît aussi dans le tampon du hero (`js/art.js`).
+- **Livraison** : précisez zone, délais et frais.
+- **Mentions légales / confidentialité** : champs surlignés « À COMPLÉTER ». Obligatoire avant publication.
+- **Note 4,4/5 et avis** : relevés via Google, à vérifier. Un seul court extrait est affiché, avec sa source.
 
-Les annuaires consultés ne donnent pas tous les mêmes horaires. Les horaires ne sont donc pas publiés dans cette version. Confirmez-les avec le propriétaire.
+## Remplacer les illustrations par de vraies photos
+Les visuels actuels sont des **illustrations SVG** générées par `js/art.js` (aucune photo n'a pu être utilisée légalement). Pour passer aux photos :
+1. Exportez-les en WebP (≈ 1200 px de large, < 150 Ko) dans `assets/images/`.
+2. Galerie : remplacez `src: null` par `src: "assets/images/photo.webp"` (vérifiez le texte `alt`).
+3. Le hero utilise une pizza dessinée ; pour une photo, remplacez dans `js/main.js` la ligne `hp.innerHTML = …` par une balise `<img>` de votre photo détourée (PNG/WebP transparent).
+4. `assets/images/og-image.png` (1200×630) est l'aperçu de partage : remplacez-le par une vraie photo si vous le souhaitez.
 
-Le téléphone utilisé dans les liens est le 04 13 59 74 24, retrouvé dans plusieurs fiches publiques. Confirmez qu'il s'agit bien du numéro à afficher.
-
-Les photos sont des visuels d'ambiance temporaires chargés depuis Unsplash. Remplacez-les par des photos de l'établissement et de ses pizzas, avec les autorisations nécessaires. Les images externes nécessitent une connexion Internet.
-
-La carte et les prix ne sont pas inventés : cette version invite le visiteur à appeler pour obtenir la carte à jour. Ajoutez les véritables recettes, ingrédients et prix après validation.
-
-Complétez les mentions légales et la politique de confidentialité avec les informations exactes de l'exploitant. Le texte fourni est un modèle, pas un avis juridique.
-
-## Modifier les coordonnées
-
-Ouvrez `js/data.js`. Modifiez le nom, l'adresse, le téléphone et les liens. Le numéro de téléphone doit être au format international dans `phoneLink`, sans espace.
-
-## Remplacer les photos
-
-Dans `index.html`, recherchez `images.unsplash.com` et remplacez chaque URL par le chemin de votre photo, par exemple `assets/images/pizza-signature.webp`.
-
-Pour de bonnes performances, utilisez des images WebP optimisées, idéalement moins de 300 à 400 Ko chacune.
-
-## Important
-
-GitHub Pages héberge des sites statiques. Aucun backend, paiement en ligne, base de données ou formulaire avec traitement serveur n'est inclus.
+## Détails techniques
+- Polices : Google Fonts (Fraunces, Hanken Grotesk), avec polices de secours. Pour un site 100 % sans service tiers, téléchargez-les dans `assets/fonts/` et déclarez-les avec `@font-face` ; mentionnez-le alors dans la politique de confidentialité.
+- Google Maps ne se charge qu'au clic (performance et vie privée).
+- Animations désactivées si le visiteur a `prefers-reduced-motion`. Navigation clavier, focus visibles, menu mobile avec piège de focus.
+- SEO : titre, description, H1/H2/H3, JSON-LD `Restaurant`, sitemap, robots, canonical, Open Graph. Pensez à compléter votre fiche Google Business avec la même adresse, le même téléphone et les mêmes horaires.
+- Test local : `python3 -m http.server` dans le dossier, puis http://localhost:8000.
