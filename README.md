@@ -1,56 +1,49 @@
-# Site Vitrine — L'Artisanale (Pizzeria à Marseille)
+# Pizzeria L'Artisanale — site vitrine (Marseille 10)
 
-Site internet statique complet, léger et responsive conçu pour la pizzeria **L'Artisanale**, située au **33 boulevard de Saint-Loup, 13010 Marseille**.
+Site statique (HTML, CSS, JavaScript natif) prêt pour **GitHub Pages**. Aucun backend, aucun framework, aucune étape de build.
 
-## Arborescence des fichiers
+## Publication sur GitHub Pages
+1. Créez un dépôt GitHub (ex. `pizzeria-artisanale`) et envoyez-y **le contenu** de ce dossier (`index.html` doit être à la racine du dépôt).
+2. Dépôt > **Settings > Pages** > Source : *Deploy from a branch* > branche `main`, dossier `/ (root)` > Save.
+3. Au bout d'une minute, le site est en ligne sur `https://VOTRE-PSEUDO.github.io/NOM-DU-DEPOT/`.
+4. **Remplacez l'adresse de base** : cherchez `https://VOTRE-PSEUDO.github.io/pizzeria-artisanale/` dans toutes les pages `index.html`, `robots.txt` et `sitemap.xml`, et remplacez-la par votre vraie URL (ou votre nom de domaine). Cette étape conditionne le SEO et l'aperçu de partage.
+Tous les chemins sont relatifs : le site fonctionne dans un sous-répertoire comme à la racine d'un domaine.
 
-```text
-/
-├── index.html                  # Page d'accueil
-├── pages/
-│   ├── menu.html               # Notre carte (Sauce blanche & Sauce rouge)
-│   ├── histoire.html           # Notre histoire (proposition rédactionnelle à valider)
-│   ├── horaires.html           # Horaires d'ouverture & plan d'accès Google Maps
-│   ├── contact.html            # Coordonnées directes & appel rapide
-│   ├── mentions-legales.html   # Mentions légales (champs à compléter par le propriétaire)
-│   └── confidentialite.html    # Politique de confidentialité
-├── css/
-│   └── style.css               # Styles complets, responsive et accessibles
-├── js/
-│   ├── data.js                 # Données structurées de la carte (noms, ingrédients, prix)
-│   ├── menu.js                 # Affichage, recherche et filtrage de la carte
-│   └── main.js                 # Menu mobile, indicateur d'ouverture en direct, animations
-├── assets/
-│   ├── images/                 # Visuels d'ambiance (pizzas et préparation)
-│   └── icons/
-│       └── favicon.svg         # Icône du site
-├── sitemap.xml                 # Plan du site pour le référencement naturel
-├── robots.txt                  # Directives pour les moteurs de recherche
-└── README.md                   # Ce guide d'utilisation
+## Structure
+```
+index.html                      accueil
+carte/index.html                la carte (rendue depuis js/data.js)
+notre-histoire/index.html       histoire
+horaires/index.html             horaires
+mentions-legales/ · politique-confidentialite/
+css/    style.css · responsive.css · animations.css
+js/     data.js (carte, horaires, galerie, avis) · art.js (illustrations SVG) · carte.js · menu.js (navigation) · main.js · scroll.js (animations au défilement)
+assets/ images/ (og-image.png, vos photos) · icons/favicon.svg · fonts/
+robots.txt · sitemap.xml · .nojekyll
 ```
 
-## Comment modifier la carte (prix, ingrédients, nouvelles pizzas)
+## À confirmer par le propriétaire
+- **Carte** : recopiée depuis la photo fournie, qui était coupée en bas. Les lignes « (à compléter) » (Tartiflette, Di Buffala) ont une composition incomplète, et la carte compte sans doute d'autres pizzas. Anchois, Fromage, Moitié/Moitié et Thon/Mozzarella n'avaient pas de composition lisible. Tout s'édite dans `menu` de `js/data.js`. Les astérisques de la carte papier n'ont pas été repris : dites-moi ce qu'ils signifient.
+- **Horaires** : mardi au dimanche 11h–23h, fermé le lundi. À modifier dans `js/data.js` **et** dans `index.html` (JSON-LD) ; le pied de page est répété dans chaque page.
+- **Depuis 1990 et page « Notre histoire »** : textes rédigés d'après vos indications (ouverture en 1990, savoir-faire de la pâte et des fromages). Vérifiez qu'ils sont exacts : la mention de 1990 apparaît aussi dans le tampon du hero (`js/art.js`).
+- **Livraison** : précisez zone, délais et frais.
+- **Mentions légales / confidentialité** : champs surlignés « À COMPLÉTER ». Obligatoire avant publication.
+- **Note 4,4/5 et avis** : relevés via Google, à vérifier. Un seul court extrait est affiché, avec sa source.
 
-Toutes les recettes sont centralisées dans le fichier **`js/data.js`** afin de faciliter les mises à jour sans toucher au code HTML :
+## Remplacer les illustrations par de vraies photos
+Les visuels actuels sont des **illustrations SVG** générées par `js/art.js` (aucune photo n'a pu être utilisée légalement). Pour passer aux photos :
+1. Exportez-les en WebP (≈ 1200 px de large, < 150 Ko) dans `assets/images/`.
+2. Galerie : remplacez `src: null` par `src: "assets/images/photo.webp"` (vérifiez le texte `alt`).
+3. Le hero utilise une pizza dessinée ; pour une photo, remplacez dans `js/main.js` la ligne `hp.innerHTML = …` par une balise `<img>` de votre photo détourée (PNG/WebP transparent).
+4. `assets/images/og-image.png` (1200×630) est l'aperçu de partage : remplacez-le par une vraie photo si vous le souhaitez.
 
-1. Ouvrez `js/data.js` avec un éditeur de texte (Bloc-notes, VS Code, TextEdit, etc.).
-2. Repérez la section `blanche` (Pizzas à la sauce blanche) ou `rouge` (Pizzas à la sauce rouge).
-3. Modifiez le `nom`, le `prix` ou les `ingredients` entre guillemets.
-4. Enregistrez le fichier : la page `pages/menu.html` et la sélection sur `index.html` se mettront à jour automatiquement.
+## Détails techniques
+- Polices : Google Fonts (Fraunces, Hanken Grotesk), avec polices de secours. Pour un site 100 % sans service tiers, téléchargez-les dans `assets/fonts/` et déclarez-les avec `@font-face` ; mentionnez-le alors dans la politique de confidentialité.
+- Google Maps ne se charge qu'au clic (performance et vie privée).
+- Animations désactivées si le visiteur a `prefers-reduced-motion`. Navigation clavier, focus visibles, menu mobile avec piège de focus.
+- SEO : titre, description, H1/H2/H3, JSON-LD `Restaurant`, sitemap, robots, canonical, Open Graph. Pensez à compléter votre fiche Google Business avec la même adresse, le même téléphone et les mêmes horaires.
+- Test local : `python3 -m http.server` dans le dossier, puis http://localhost:8000.
 
-> **Note sur deux recettes :** Pour la **Tartiflette** (sauce blanche) et la **Di Buffala** (sauce rouge), une mention discrète signale que la liste complète des ingrédients est à confirmer auprès du propriétaire. Dès confirmation, complétez le champ `ingredients` et supprimez la ligne `note` dans `js/data.js`.
-
-## Éléments à compléter par le propriétaire avant mise en ligne
-
-- **`pages/mentions-legales.html`** : renseigner la raison sociale, le numéro SIRET, le nom du responsable de publication, l'adresse e-mail de contact (si souhaitée) et les coordonnées de l'hébergeur.
-- **`pages/confidentialite.html`** : renseigner l'identité légale du responsable de traitement.
-- **`pages/histoire.html`** : faire relire et valider le récit éditorial par le propriétaire (et retirer l'encadré de note éditoriale en haut de page une fois validé).
-- **`sitemap.xml` et `robots.txt`** : remplacer `https://www.exemple-lartisanale-marseille.fr` par le nom de domaine définitif.
-
-## Publication sur un hébergement web
-
-Ce site fonctionne en **HTML5 / CSS3 / JavaScript vanilla**, sans base de données ni serveur complexe :
-
-1. Décompressez l'archive ZIP.
-2. Transférez l'ensemble des dossiers et fichiers à la racine de votre espace web (`public_html` ou `www`) via FTP/SFTP (ex. FileZilla) ou via le gestionnaire de fichiers de votre hébergeur (OVH, o2switch, Ionos, Hostinger, Netlify, etc.).
-3. Activez le certificat SSL (HTTPS) chez votre hébergeur.
+## Animations au défilement (js/scroll.js)
+Section épinglée où la pizza se construit (pâte, sauce, fromages, garnitures), hero avec parallaxe et ingrédients flottants, bandeau défilant, titres révélés mot à mot, galerie en cascade avec parallaxe, compteur « 1990 », barre de progression avec mini-pizza, boutons magnétiques (souris), transitions entre pages (navigateurs compatibles). Seules `transform` et `opacity` sont animées, dans une seule boucle `requestAnimationFrame`. Tout est désactivé pour les visiteurs ayant activé « réduire les animations » : le contenu reste alors complet et statique.
+Pour modifier la durée de la section épinglée : `height: 320vh` dans `.js.anim .pin` (`css/style.css`). Pour changer le texte du bandeau : `build`-free, éditez le bloc `.marquee` de `index.html`.
