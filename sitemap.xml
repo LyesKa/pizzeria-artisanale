@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Remplacer https://www.exemple-lartisanale-marseille.fr par le nom de domaine définitif -->
   <url>
     <loc>https://www.exemple-lartisanale-marseille.fr/index.html</loc>
     <changefreq>weekly</changefreq>

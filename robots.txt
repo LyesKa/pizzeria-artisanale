@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Remplacer par l'URL définitive du site lors de la publication
 Sitemap: https://www.exemple-lartisanale-marseille.fr/sitemap.xml

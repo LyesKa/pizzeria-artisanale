@@ -1,11 +1,6 @@
 /**
  * Données de la carte de L'Artisanale
  * Pizzeria — 33 boulevard de Saint-Loup, 13010 Marseille
- *
- * Guide rapide pour modifier la carte :
- * - Chaque pizza est un objet avec : nom, prix, ingredients, populaire (true/false), note (optionnel).
- * - Pour modifier un tarif ou un ingrédient, éditez simplement le texte entre guillemets.
- * - Pour ajouter une pizza, copiez un bloc { ... }, collez-le dans la bonne catégorie et séparez-le par une virgule.
  */
 
 const MENU_ARTISANALE = {
