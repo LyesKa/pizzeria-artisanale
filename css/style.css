@@ -86,7 +86,7 @@ p { margin: 0 0 1.1rem; max-width: 62ch; }
 .g:nth-child(odd) button { border-radius: 14px 40px 14px 14px; }
 .g button:hover { transform: rotate(-1deg) scale(1.015); }
 .g img, .g .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.g__cap { position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 2px solid var(--espresso); padding: .4rem .8rem; font: italic 500 .95rem/1.3 var(--serif); color: var(--espresso); text-align: left; }
+.g__cap { position: absolute; left: .6rem; bottom: .6rem; background: var(--ivory); border: 1.5px solid var(--espresso); border-radius: 999px; padding: .15rem .75rem; font: 600 .85rem var(--sans); color: var(--espresso); }
 .g1 { grid-column: span 3; grid-row: span 4; } .g2 { grid-column: span 3; grid-row: span 2; } .g3 { grid-column: span 2; grid-row: span 2; }
 .g4 { grid-column: span 1; grid-row: span 2; } .g5, .g6 { grid-column: span 3; grid-row: span 2; }
 .lightbox { border: 2px solid var(--espresso); border-radius: 18px; background: var(--ivory); padding: 1rem; width: min(92vw, 52rem); max-height: 92svh; overflow: hidden; }
@@ -198,15 +198,23 @@ p { margin: 0 0 1.1rem; max-width: 62ch; }
 .progress__bar { height: 100%; background: var(--terra); transform-origin: 0 50%; transform: scaleX(0); }
 .progress__pizza { position: absolute; left: 0; bottom: 4px; width: 26px; height: 26px; will-change: transform; filter: drop-shadow(1px 2px 0 rgba(43, 29, 22, .3)); }
 
+/* Bandeau défilant */
+.marquee-wrap { position: relative; z-index: 3; overflow: hidden; padding: 1.6rem 0; margin-top: -2.4rem; pointer-events: none; }
+.marquee { margin: 0 -3vw; transform: rotate(-1.3deg); background: var(--espresso); color: var(--ivory); border-block: 2px solid var(--espresso); overflow: hidden; }
+.marquee__row { display: flex; width: max-content; padding: .7rem 0; will-change: transform; }
+.marquee__row--alt { background: var(--terra); }
+.marquee__item { font: italic 600 clamp(1.5rem, 3.4vw, 2.5rem)/1.2 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; white-space: nowrap; padding-right: 1.4rem; }
+.marquee__item i { font-style: normal; font-size: .7em; padding: 0 1.3rem; color: var(--kraft); }
+.marquee__row--alt .marquee__item i { color: var(--ivory); }
+
 /* Section épinglée : la pizza se construit au défilement */
 .pin { background: var(--beige); padding: 4rem 0; }
 .pin__inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-inline: var(--gutter); }
 .pin__art svg { width: min(100%, 34rem); margin-inline: auto; filter: drop-shadow(10px 12px 0 rgba(43, 29, 22, .16)); will-change: transform; }
 #pinCrust, #pinSauce, #pinCheese, #pinTops { transform-origin: 100px 100px; }
 .pin__steps { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 2rem; }
-.pin__title { font: 700 .95rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--terra-d); margin: 0 0 1.2rem; }
-.pin__step h3 { font-size: clamp(2.3rem, 5vw, 4.2rem); line-height: 1; letter-spacing: -.02em; margin-bottom: .8rem; }
-.pin__step p { font-size: 1.15rem; margin: 0; max-width: 34rem; }
+.pin__step h3 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; letter-spacing: -.02em; margin-bottom: .8rem; }
+.pin__step p { font-size: 1.2rem; margin: 0; }
 .pin__dots { display: flex; gap: .5rem; margin-bottom: 1.8rem; }
 .pin__dots span { width: .8rem; height: .8rem; border-radius: 50%; border: 2px solid var(--espresso); transition: background .3s, transform .3s var(--ease); }
 .pin__dots .is-active { background: var(--terra); transform: scale(1.3); }
@@ -224,44 +232,3 @@ p { margin: 0 0 1.1rem; max-width: 62ch; }
 
 .frame--a { transform: translateY(calc(var(--py, 0px) * 1.6)) rotate(-3deg); }
 .frame--b { transform: translateY(calc(var(--py, 0px) * -1.2)) rotate(4deg); }
-
-/* Pastilles « l'essentiel » */
-.pillars { background: var(--paper); border-block: 2px solid var(--espresso); position: relative; z-index: 2; }
-.pillars__in { list-style: none; margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: repeat(4, 1fr); }
-.pillar { display: flex; align-items: center; gap: .9rem; padding: 1.3rem 1rem; border-right: 1.5px dashed var(--kraft); }
-.pillar:last-child { border-right: 0; }
-.pillar svg { width: 2.6rem; height: 2.6rem; flex: none; }
-.pillar span { display: flex; flex-direction: column; line-height: 1.25; }
-.pillar strong { font: 600 1.05rem var(--serif); }
-.pillar small { color: var(--terra-d); font-weight: 700; }
-
-/* Classiques de la maison */
-.fc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
-.fc { background: var(--paper); border: 2px solid var(--espresso); border-radius: 10px 10px 26px 10px; box-shadow: 6px 6px 0 var(--espresso); padding: 1.3rem 1.4rem 1.2rem; display: flex; flex-direction: column; }
-.fc:nth-child(even) { border-radius: 10px 26px 10px 10px; }
-.fc__tag { align-self: flex-start; font: 700 .8rem var(--sans); letter-spacing: .04em; text-transform: uppercase; padding: .2rem .8rem; border: 2px solid var(--espresso); border-radius: 999px; margin-bottom: .8rem; }
-.fc--rouge .fc__tag { background: var(--terra); color: #fff; }
-.fc--blanche .fc__tag { background: var(--ivory); }
-.fc h3 { font-size: 1.6rem; }
-.fc p { margin: 0 0 .6rem; color: #5A463A; }
-.fc .fc__price { margin: auto 0 0; padding-top: .8rem; border-top: 1.5px dashed var(--kraft); font: 700 1.5rem var(--serif); color: var(--espresso); }
-.featured__more { margin: 2.5rem 0 0; }
-
-/* Livraison */
-.delivery { border: 2px solid var(--espresso); border-radius: 22px 8px 22px 8px; background: var(--paper); box-shadow: 6px 6px 0 var(--espresso); padding: 1.8rem clamp(1.2rem, 3vw, 2.2rem); }
-.delivery h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
-.delivery dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem 2rem; margin: 1.2rem 0 1.6rem; }
-.delivery dt { font: 700 .85rem var(--sans); letter-spacing: .05em; text-transform: uppercase; color: var(--olive); margin-bottom: .3rem; }
-.delivery dd { margin: 0; }
-.delivery small { display: block; margin-top: .3rem; color: #5A463A; font-size: .9rem; line-height: 1.4; }
-
-/* Emplacements d'avis */
-.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
-.rc { background: var(--paper); border: 2px solid var(--espresso); border-radius: 8px 22px 8px 8px; padding: 1.3rem 1.4rem; }
-.rc--sample { border-style: dashed; border-color: var(--olive); }
-.rc__badge { display: inline-block; background: #F9E7A6; font: 700 .78rem/1.3 var(--sans); padding: .25rem .7rem; border-radius: 999px; margin-bottom: .7rem; }
-.rc__stars { color: var(--terra); letter-spacing: .15em; margin: 0 0 .4rem; }
-.rc--sample .rc__stars { color: var(--kraft); }
-.rc__text { font: italic 500 1.1rem/1.45 var(--serif); }
-.rc--sample .rc__text { color: #7A6656; }
-.rc__meta { margin: 0; font-weight: 700; color: var(--olive); font-size: .95rem; }

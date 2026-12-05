@@ -49,4 +49,6 @@
   .js .reveal.reveal--clip { clip-path: none; }
   .frame--a { transform: rotate(-3deg); } .frame--b { transform: rotate(4deg); }
   .progress, .hero__bits { display: none; }
+  .marquee__row { width: auto; flex-wrap: wrap; justify-content: center; }
+  .marquee__item:nth-child(n+2) { display: none; }
 }

@@ -52,12 +52,6 @@
     var r = S.reviews[0];
     rv.innerHTML = "<blockquote><p>« " + esc(r.text) + " »</p><footer>" + esc(r.author) + " · " + esc(r.source) + ", " + esc(r.date) + "</footer></blockquote>";
   }
-  var rg = $("#reviewGrid");
-  if (rg) rg.innerHTML = (S.reviewSlots || []).map(function (r) {
-    var real = !!r.text;
-    return '<article class="rc' + (real ? "" : " rc--sample") + '">' + (real ? "" : '<span class="rc__badge">Exemple d\'avis à remplacer par de vrais avis Google</span>') +
-      '<p class="rc__stars" aria-hidden="true">★★★★★</p><p class="rc__text">' + (real ? esc(r.text) : "Ici, le texte d'un avis Google réel, copié depuis la fiche de la pizzeria.") + '</p><p class="rc__meta">' + esc(r.author || "Prénom N.") + " · " + esc(r.date || "Date") + "</p></article>";
-  }).join("");
   var th = $("#themes");
   if (th) th.innerHTML = S.themes.map(function (t) { return "<li><h3>" + esc(t.label) + "</h3><p>" + esc(t.text) + "</p></li>"; }).join("");
   var wh = $("#whyThemes");
