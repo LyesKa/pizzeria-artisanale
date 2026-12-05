@@ -13,7 +13,8 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hh) + 1rem); -webkit-text-size-adjust: 100%; }
 html.nav-lock { overflow: hidden; }
-body { margin: 0; font: 400 1.0625rem/1.65 var(--sans); color: var(--espresso); background: var(--ivory); overflow-x: hidden; }
+html { overflow-x: hidden; }
+body { margin: 0; max-width: 100%; overflow-x: clip; font: 400 1.0625rem/1.65 var(--sans); color: var(--espresso); background: var(--ivory); }
 /* grain de papier */
 body::before { content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .17 0 0 0 0 .11 0 0 0 0 .08 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
@@ -198,7 +199,8 @@ p { margin: 0 0 1.1rem; max-width: 62ch; }
 .progress__pizza { position: absolute; left: 0; bottom: 4px; width: 26px; height: 26px; will-change: transform; filter: drop-shadow(1px 2px 0 rgba(43, 29, 22, .3)); }
 
 /* Bandeau défilant */
-.marquee { position: relative; z-index: 3; margin: -1.4rem -3vw 0; transform: rotate(-1.3deg); background: var(--espresso); color: var(--ivory); border-block: 2px solid var(--espresso); overflow: hidden; }
+.marquee-wrap { position: relative; z-index: 3; overflow: hidden; padding: 1.6rem 0; margin-top: -2.4rem; pointer-events: none; }
+.marquee { margin: 0 -3vw; transform: rotate(-1.3deg); background: var(--espresso); color: var(--ivory); border-block: 2px solid var(--espresso); overflow: hidden; }
 .marquee__row { display: flex; width: max-content; padding: .7rem 0; will-change: transform; }
 .marquee__row--alt { background: var(--terra); }
 .marquee__item { font: italic 600 clamp(1.5rem, 3.4vw, 2.5rem)/1.2 var(--serif); font-variation-settings: "SOFT" 100, "WONK" 1; white-space: nowrap; padding-right: 1.4rem; }

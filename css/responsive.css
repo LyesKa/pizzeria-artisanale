@@ -34,7 +34,7 @@
   .js.anim .pin__step { text-align: center; }
   .pin__step p { margin-inline: auto; }
   .bit--lg { display: none; }
-  .marquee { margin-top: -1rem; }
+  .marquee-wrap { margin-top: -1.6rem; padding: 1.2rem 0; }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .footer__grid > :first-child { grid-column: 1 / -1; }
 }
