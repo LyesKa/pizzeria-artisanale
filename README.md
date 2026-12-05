@@ -26,7 +26,7 @@ robots.txt · sitemap.xml · .nojekyll
 - **Carte** : recopiée depuis la photo fournie, qui était coupée en bas. Les lignes « (à compléter) » (Tartiflette, Di Buffala) ont une composition incomplète, et la carte compte sans doute d'autres pizzas. Anchois, Fromage, Moitié/Moitié et Thon/Mozzarella n'avaient pas de composition lisible. Tout s'édite dans `menu` de `js/data.js`. Les astérisques de la carte papier n'ont pas été repris : dites-moi ce qu'ils signifient.
 - **Horaires** : mardi au dimanche 11h–23h, fermé le lundi. À modifier dans `js/data.js` **et** dans `index.html` (JSON-LD) ; le pied de page est répété dans chaque page.
 - **Depuis 1990 et page « Notre histoire »** : textes rédigés d'après vos indications (ouverture en 1990, savoir-faire de la pâte et des fromages). Vérifiez qu'ils sont exacts : la mention de 1990 apparaît aussi dans le tampon du hero (`js/art.js`).
-- **Livraison** : précisez zone, délais et frais.
+- **Livraison** : l'encart « À emporter et en livraison » (accueil et page Horaires) contient 3 champs surlignés « À compléter par le propriétaire » (quartiers desservis, commande minimum, conditions). Les quartiers cités (Saint-Loup, Saint-Tronc, La Capelette, Sainte-Marguerite) sont des exemples, à confirmer. Modifiez le bloc `<aside class="delivery">` dans `index.html` et `horaires/index.html`.
 - **Mentions légales / confidentialité** : champs surlignés « À COMPLÉTER ». Obligatoire avant publication.
 - **Note 4,4/5 et avis** : relevés via Google, à vérifier. Un seul court extrait est affiché, avec sa source.
 
@@ -47,3 +47,8 @@ Les visuels actuels sont des **illustrations SVG** générées par `js/art.js` (
 ## Animations au défilement (js/scroll.js)
 Section épinglée où la pizza se construit (pâte, sauce, fromages, garnitures), hero avec parallaxe et ingrédients flottants, bandeau défilant, titres révélés mot à mot, galerie en cascade avec parallaxe, compteur « 1990 », barre de progression avec mini-pizza, boutons magnétiques (souris), transitions entre pages (navigateurs compatibles). Seules `transform` et `opacity` sont animées, dans une seule boucle `requestAnimationFrame`. Tout est désactivé pour les visiteurs ayant activé « réduire les animations » : le contenu reste alors complet et statique.
 Pour modifier la durée de la section épinglée : `height: 320vh` dans `.js.anim .pin` (`css/style.css`). Pour changer le texte du bandeau : `build`-free, éditez le bloc `.marquee` de `index.html`.
+
+## Accueil : classiques et avis
+- **« Quelques classiques de la maison »** : liste `featured` dans `js/data.js` (noms identiques à la carte ; prix et ingrédients sont repris automatiquement de `menu`).
+- **Emplacements d'avis** : `reviewSlots` dans `js/data.js`. Tant que `text` est vide, la carte est marquée « Exemple d'avis à remplacer par de vrais avis Google ». Renseignez `text`, `author` et `date` d'un vrai avis Google pour le publier (le bandeau disparaît).
+- **Téléphone** : 06 41 41 67 47 partout (seul numéro relevé pour l'adresse). Pour le changer : rechercher/remplacer `06 41 41 67 47` et `+33641416747` dans tous les fichiers.

@@ -73,13 +73,6 @@
     hero.appendChild(wrap);
   }
 
-  /* ---- Bandeau défilant ---- */
-  var rows = $$(".marquee__row").map(function (row) {
-    var item = row.firstElementChild;
-    for (var i = 0; i < 3; i++) row.appendChild(item.cloneNode(true));
-    return { el: row, item: item, dir: +row.getAttribute("data-dir") || 1 };
-  });
-
   /* ---- Barre de progression avec mini-pizza qui roule ---- */
   var prog = document.createElement("div");
   prog.className = "progress"; prog.setAttribute("aria-hidden", "true");
@@ -131,11 +124,6 @@
         b.el.style.transform = "translate3d(" + (mx * b.mx).toFixed(1) + "px," + (-y * b.s + my * b.mx).toFixed(1) + "px,0) rotate(" + (b.r + y * b.rs * 0.05).toFixed(1) + "deg)";
       });
     }
-    rows.forEach(function (row) {
-      var w = row.item.offsetWidth; if (!w) return;
-      var o = (y * 0.55) % w;
-      row.el.style.transform = "translate3d(" + (row.dir > 0 ? -o : o - w).toFixed(1) + "px,0,0)";
-    });
     if (pin) updatePin(vh);
     par.forEach(function (el) {
       var r = el.getBoundingClientRect(), amp = +el.getAttribute("data-par") || 10;

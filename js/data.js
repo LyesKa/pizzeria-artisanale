@@ -70,12 +70,23 @@ window.SITE = {
      Remplacer src: null par "assets/images/nom-de-la-photo.webp" pour afficher une vraie photo.
      kind : pizza | dough | ingredients | four | facade | ambiance (illustration de remplacement). */
   gallery: [
-    { kind: "pizza",       variant: "italienne", cls: "g1", src: null, alt: "Pizza à la tomate et au basilic", caption: "Les pizzas" },
-    { kind: "dough",       cls: "g2", src: null, alt: "Pâte à pizza étalée sur un plan fariné", caption: "La pâte" },
-    { kind: "four",        cls: "g3", src: null, alt: "Four à pizza et flammes", caption: "Le four" },
-    { kind: "ingredients", cls: "g4", src: null, alt: "Tomates, mozzarella et basilic", caption: "Les ingrédients" },
-    { kind: "facade",      cls: "g5", src: null, alt: "Devanture de la pizzeria, boulevard de Saint-Loup", caption: "La pizzeria" },
-    { kind: "ambiance",    cls: "g6", src: null, alt: "Une pizza sur une table", caption: "Sur place" }
+    { kind: "pizza",       variant: "italienne", cls: "g1", src: null, alt: "Pizza à la tomate, au fromage et au basilic", caption: "Tomate, fromage et basilic, tout simplement" },
+    { kind: "dough",       cls: "g2", src: null, alt: "Pâte à pizza étalée sur un plan fariné", caption: "La pâte, travaillée sur place" },
+    { kind: "four",        cls: "g3", src: null, alt: "Four à pizza et flammes", caption: "Direction le four" },
+    { kind: "ingredients", cls: "g4", src: null, alt: "Tomates, mozzarella et basilic", caption: "Tomates, mozzarella, basilic" },
+    { kind: "facade",      cls: "g5", src: null, alt: "Devanture de la pizzeria, boulevard de Saint-Loup", caption: "Boulevard de Saint-Loup" },
+    { kind: "ambiance",    cls: "g6", src: null, alt: "Une pizza sur une table", caption: "Une pizza, une table, et on s'y met" }
+  ],
+
+  /* ---------- ACCUEIL : « Quelques classiques de la maison » ----------
+     Les noms doivent correspondre exactement à ceux de la carte ci-dessus (prix et ingrédients repris automatiquement). */
+  featured: [
+    { cat: "rouge",   name: "Moussaka" },
+    { cat: "rouge",   name: "Parmesane" },
+    { cat: "rouge",   name: "La Reine Marguerite" },
+    { cat: "blanche", name: "Forestière" },
+    { cat: "blanche", name: "Crémière" },
+    { cat: "blanche", name: "Boursin" }
   ],
 
   /* ---------- AVIS ----------
@@ -83,5 +94,12 @@ window.SITE = {
   rating: { value: "4,4", outOf: "5", source: "Google" },
   reviews: [
     { text: "Livraison au top, pizza généreuse et bon rapport qualité prix !", author: "Alison", date: "septembre 2023", source: "Avis Google" }
+  ],
+  /* Emplacements d'avis : tant que text est vide, la carte s'affiche comme « exemple à remplacer ».
+     Pour publier un vrai avis Google : renseigner text, author (prénom + initiale) et date. */
+  reviewSlots: [
+    { text: "", author: "", date: "" },
+    { text: "", author: "", date: "" },
+    { text: "", author: "", date: "" }
   ]
 };
