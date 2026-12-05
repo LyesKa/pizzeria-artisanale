@@ -47,7 +47,6 @@
 @media (prefers-reduced-motion: reduce) {
   .split .w > span { transform: none; }
   .js .reveal.reveal--clip { clip-path: none; }
-  .g .art, .g img { transform: scale(1.02); }
   .frame--a { transform: rotate(-3deg); } .frame--b { transform: rotate(4deg); }
   .progress, .hero__bits { display: none; }
   .marquee__row { width: auto; flex-wrap: wrap; justify-content: center; }

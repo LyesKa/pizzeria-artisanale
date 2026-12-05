@@ -226,6 +226,6 @@ p { margin: 0 0 1.1rem; max-width: 62ch; }
 .menu-col__title { position: sticky; top: calc(var(--hh) + .6rem); z-index: 5; }
 
 /* Galerie et cadres : parallaxe */
-.g .art, .g img { transform: translateY(var(--py, 0px)) scale(1.2); }
+
 .frame--a { transform: translateY(calc(var(--py, 0px) * 1.6)) rotate(-3deg); }
 .frame--b { transform: translateY(calc(var(--py, 0px) * -1.2)) rotate(4deg); }

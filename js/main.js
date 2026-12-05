@@ -62,7 +62,7 @@
   if (gal) {
     gal.innerHTML = S.gallery.map(function (g, i) {
       var inner = g.src ? '<img src="' + esc(g.src) + '" alt="' + esc(g.alt) + '" loading="lazy" decoding="async">' : A.scene(g.kind, g.variant);
-      return '<li class="g ' + g.cls + ' reveal reveal--clip" data-par="9" style="--d:' + (i % 4) * 70 + 'ms"><button type="button" data-i="' + i + '" aria-label="Agrandir : ' + esc(g.alt) + '">' + inner + '<span class="g__cap">' + esc(g.caption) + "</span></button></li>";
+      return '<li class="g ' + g.cls + ' reveal" style="--d:' + (i % 4) * 70 + 'ms"><button type="button" data-i="' + i + '" aria-label="Agrandir : ' + esc(g.alt) + '">' + inner + '<span class="g__cap">' + esc(g.caption) + "</span></button></li>";
     }).join("");
   }
   if (gal && box && typeof box.showModal === "function") {
