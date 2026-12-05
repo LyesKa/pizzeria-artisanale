@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://VOTRE-PSEUDO.github.io/pizzeria-artisanale/sitemap.xml
+# Remplacer par l'URL définitive du site lors de la publication
+Sitemap: https://www.exemple-lartisanale-marseille.fr/sitemap.xml

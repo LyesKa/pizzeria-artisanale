@@ -1,42 +1,190 @@
-/* L'ARTISANALE — Navigation : en-tête dynamique et menu mobile accessible */
-(function () {
-  "use strict";
-  var header = document.getElementById("header"), toggle = document.getElementById("navToggle"), nav = document.getElementById("nav");
-  if (!header || !toggle || !nav) return;
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof MENU_ARTISANALE === "undefined") return;
 
-  function onScroll() { header.classList.toggle("is-scrolled", window.scrollY > 24); }
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+  const listBlanche = document.getElementById("liste-sauce-blanche");
+  const listRouge = document.getElementById("liste-sauce-rouge");
+  const populaireGrid = document.getElementById("populaires-grid");
+  const searchInput = document.getElementById("menu-search");
+  const filterBtns = document.querySelectorAll("[data-filter]");
+  const countBlanche = document.getElementById("count-blanche");
+  const countRouge = document.getElementById("count-rouge");
+  const emptyState = document.getElementById("menu-empty");
 
-  function setOpen(open) {
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-    nav.classList.toggle("is-open", open);
-    document.documentElement.classList.toggle("nav-lock", open);
-    if (open) { var first = nav.querySelector("a"); if (first) first.focus(); } else { toggle.focus(); }
-  }
-  toggle.addEventListener("click", function () { setOpen(toggle.getAttribute("aria-expanded") !== "true"); });
-  nav.addEventListener("click", function (e) { if (e.target.closest("a") && nav.classList.contains("is-open")) { setOpen(false); } });
+  function createPizzaItem(pizza, baseType) {
+    const article = document.createElement("article");
+    article.className = "menu-item";
+    article.dataset.base = baseType;
 
-  document.addEventListener("keydown", function (e) {
-    if (!nav.classList.contains("is-open")) return;
-    if (e.key === "Escape") { setOpen(false); return; }
-    if (e.key === "Tab") {
-      var f = [toggle].concat([].slice.call(nav.querySelectorAll("a")));
-      var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    const header = document.createElement("div");
+    header.className = "menu-item-header";
+
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "menu-item-title-wrap";
+
+    const title = document.createElement("h3");
+    title.className = "menu-item-name";
+    title.textContent = pizza.nom;
+    titleWrap.appendChild(title);
+
+    if (pizza.populaire) {
+      const badge = document.createElement("span");
+      badge.className = "badge-maison";
+      badge.textContent = "Appréciée";
+      titleWrap.appendChild(badge);
     }
-  });
-  window.matchMedia("(min-width: 56.25em)").addEventListener("change", function (m) { if (m.matches && nav.classList.contains("is-open")) { nav.classList.remove("is-open"); document.documentElement.classList.remove("nav-lock"); toggle.setAttribute("aria-expanded", "false"); } });
 
-  /* Lien actif selon la section visible */
-  if ("IntersectionObserver" in window) {
-    var links = {};
-    nav.querySelectorAll('a[href^="#"]').forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting && links[x.target.id]) { Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); }); links[x.target.id].setAttribute("aria-current", "true"); } });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
+    const dots = document.createElement("span");
+    dots.className = "menu-item-dots";
+    dots.setAttribute("aria-hidden", "true");
+
+    const price = document.createElement("span");
+    price.className = "menu-item-price";
+    price.textContent = pizza.prix;
+
+    header.appendChild(titleWrap);
+    header.appendChild(dots);
+    header.appendChild(price);
+    article.appendChild(header);
+
+    if (pizza.ingredients && pizza.ingredients.trim() !== "") {
+      const desc = document.createElement("p");
+      desc.className = "menu-item-ingredients";
+      desc.textContent = pizza.ingredients;
+      article.appendChild(desc);
+    }
+
+    if (pizza.note) {
+      const note = document.createElement("p");
+      note.className = "menu-item-note";
+      note.textContent = pizza.note;
+      article.appendChild(note);
+    }
+
+    return article;
   }
-})();
+
+  if (listBlanche && listRouge) {
+    let activeCategory = "all";
+    let query = "";
+
+    function normalize(str) {
+      return str
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function renderMenu() {
+      const q = normalize(query.trim());
+      listBlanche.innerHTML = "";
+      listRouge.innerHTML = "";
+
+      const colBlanche = document.getElementById("col-sauce-blanche");
+      const colRouge = document.getElementById("col-sauce-rouge");
+
+      const filteredBlanche = MENU_ARTISANALE.blanche.pizzas.filter((p) => {
+        if (!q) return true;
+        return normalize(p.nom).includes(q) || normalize(p.ingredients || "").includes(q);
+      });
+
+      const filteredRouge = MENU_ARTISANALE.rouge.pizzas.filter((p) => {
+        if (!q) return true;
+        return normalize(p.nom).includes(q) || normalize(p.ingredients || "").includes(q);
+      });
+
+      filteredBlanche.forEach((p) => listBlanche.appendChild(createPizzaItem(p, "blanche")));
+      filteredRouge.forEach((p) => listRouge.appendChild(createPizzaItem(p, "rouge")));
+
+      if (countBlanche) countBlanche.textContent = `${filteredBlanche.length} recette${filteredBlanche.length > 1 ? "s" : ""}`;
+      if (countRouge) countRouge.textContent = `${filteredRouge.length} recette${filteredRouge.length > 1 ? "s" : ""}`;
+
+      if (colBlanche) {
+        colBlanche.style.display =
+          (activeCategory === "all" || activeCategory === "blanche") && filteredBlanche.length > 0 ? "" : "none";
+      }
+      if (colRouge) {
+        colRouge.style.display =
+          (activeCategory === "all" || activeCategory === "rouge") && filteredRouge.length > 0 ? "" : "none";
+      }
+
+      const totalVisible =
+        ((activeCategory === "all" || activeCategory === "blanche") ? filteredBlanche.length : 0) +
+        ((activeCategory === "all" || activeCategory === "rouge") ? filteredRouge.length : 0);
+
+      if (emptyState) {
+        emptyState.hidden = totalVisible > 0;
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        query = e.target.value;
+        renderMenu();
+      });
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-pressed", "true");
+        activeCategory = btn.dataset.filter;
+        renderMenu();
+      });
+    });
+
+    renderMenu();
+  }
+
+  if (populaireGrid) {
+    const baseHref = populaireGrid.dataset.menuHref || "pages/menu.html";
+    const selection = [
+      ...MENU_ARTISANALE.rouge.pizzas.filter((p) => p.populaire).map((p) => ({ ...p, base: "Sauce rouge" })),
+      ...MENU_ARTISANALE.blanche.pizzas.filter((p) => p.populaire).map((p) => ({ ...p, base: "Sauce blanche" }))
+    ].slice(0, 6);
+
+    selection.forEach((pizza) => {
+      const card = document.createElement("article");
+      card.className = "popular-card";
+
+      const top = document.createElement("div");
+      top.className = "popular-card-top";
+
+      const tag = document.createElement("span");
+      tag.className = `base-pill ${pizza.base === "Sauce rouge" ? "base-rouge" : "base-blanche"}`;
+      tag.textContent = pizza.base;
+
+      const price = document.createElement("span");
+      price.className = "popular-card-price";
+      price.textContent = pizza.prix;
+
+      top.appendChild(tag);
+      top.appendChild(price);
+
+      const title = document.createElement("h3");
+      title.className = "popular-card-title";
+      title.textContent = pizza.nom;
+
+      const desc = document.createElement("p");
+      desc.className = "popular-card-desc";
+      desc.textContent =
+        pizza.ingredients && pizza.ingredients.trim() !== ""
+          ? pizza.ingredients
+          : "Recette traditionnelle de la maison.";
+
+      const link = document.createElement("a");
+      link.href = baseHref;
+      link.className = "popular-card-link";
+      link.textContent = "Voir toute la carte →";
+
+      card.appendChild(top);
+      card.appendChild(title);
+      card.appendChild(desc);
+      card.appendChild(link);
+      populaireGrid.appendChild(card);
+    });
+  }
+});
