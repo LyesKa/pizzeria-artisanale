@@ -59,6 +59,9 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar"></div>
+    </div>
   </header>
 
   <main id="contenu-principal">
@@ -136,13 +139,21 @@
             </a>
           </div>
 
-          <div class="map-embed-wrap">
-            <iframe
-              title="Carte d'accès à L'Artisanale, 33 boulevard de Saint-Loup, 13010 Marseille"
-              src="https://www.google.com/maps?q=33+boulevard+de+Saint-Loup,+13010+Marseille,+France&output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
+          <div class="map-consent-box">
+            <p style="margin:0 0 0.85rem; font-weight:600; color:var(--color-brown);">
+              Plan interactif Google Maps
+            </p>
+            <p style="margin:0 auto 1.1rem; max-width:42ch; font-size:0.88rem; color:var(--color-brown-muted);">
+              Pour préserver votre confidentialité, la carte Google Maps ne se charge qu'après votre clic.
+            </p>
+            <button
+              class="btn btn-secondary btn-sm"
+              type="button"
+              data-load-map
+              data-map-src="https://www.google.com/maps?q=33+boulevard+de+Saint-Loup,+13010+Marseille,+France&output=embed"
+              data-map-title="Carte d'accès à L'Artisanale, 33 boulevard de Saint-Loup, 13010 Marseille">
+              Afficher la carte interactive
+            </button>
           </div>
         </div>
       </div>

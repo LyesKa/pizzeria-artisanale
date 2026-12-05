@@ -1,16 +1,23 @@
 document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector(".site-header");
+  const progressBar = document.querySelector(".scroll-progress-bar");
   const navToggle = document.querySelector(".nav-toggle");
   const navMenu = document.querySelector(".site-nav");
 
-  // Header subtle elevation on scroll
-  if (header) {
-    const onScroll = () => {
-      header.classList.toggle("is-scrolled", window.scrollY > 18);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
+  // Header elevation & reading progress bar
+  const onScroll = () => {
+    const scrollY = window.scrollY;
+    if (header) {
+      header.classList.toggle("is-scrolled", scrollY > 18);
+    }
+    if (progressBar) {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+    }
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   // Mobile navigation drawer
   if (navToggle && navMenu) {
@@ -39,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Live opening status in Marseille timezone
+  // Live opening status in Marseille timezone (Europe/Paris)
   const statusEls = document.querySelectorAll("[data-open-status]");
   if (statusEls.length > 0) {
     try {
@@ -89,6 +96,94 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
     } catch (e) {}
+  }
+
+  // Privacy-friendly Google Maps loader on click
+  document.querySelectorAll("[data-load-map]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest(".map-consent-box");
+      if (!wrap) return;
+      const src = btn.dataset.mapSrc;
+      const title = btn.dataset.mapTitle || "Carte Google Maps de L'Artisanale";
+      const iframe = document.createElement("iframe");
+      iframe.src = src;
+      iframe.title = title;
+      iframe.loading = "lazy";
+      iframe.referrerPolicy = "no-referrer-when-downgrade";
+      wrap.innerHTML = "";
+      wrap.classList.add("is-loaded");
+      wrap.appendChild(iframe);
+    });
+  });
+
+  // Gallery Lightbox with keyboard navigation & captions
+  const galleryTriggers = Array.from(document.querySelectorAll("[data-gallery-item]"));
+  const lightbox = document.getElementById("gallery-lightbox");
+  if (galleryTriggers.length > 0 && lightbox) {
+    const lbImg = lightbox.querySelector(".lightbox-img");
+    const lbTitle = lightbox.querySelector(".lightbox-title");
+    const lbCaption = lightbox.querySelector(".lightbox-caption");
+    const lbCounter = lightbox.querySelector(".lightbox-counter");
+    const btnClose = lightbox.querySelector("[data-lb-close]");
+    const btnPrev = lightbox.querySelector("[data-lb-prev]");
+    const btnNext = lightbox.querySelector("[data-lb-next]");
+    let currentIndex = 0;
+    let lastFocused = null;
+
+    function openLightbox(idx) {
+      currentIndex = (idx + galleryTriggers.length) % galleryTriggers.length;
+      const item = galleryTriggers[currentIndex];
+      const img = item.querySelector("img");
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbTitle.textContent = item.dataset.title || "";
+      lbCaption.textContent = item.dataset.caption || "";
+      lbCounter.textContent = `${currentIndex + 1} / ${galleryTriggers.length}`;
+      lastFocused = document.activeElement;
+      lightbox.hidden = false;
+      document.body.classList.add("nav-open");
+      if (btnClose) btnClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      document.body.classList.remove("nav-open");
+      if (lastFocused) lastFocused.focus();
+    }
+
+    galleryTriggers.forEach((btn, idx) => {
+      btn.addEventListener("click", () => openLightbox(idx));
+    });
+
+    if (btnClose) btnClose.addEventListener("click", closeLightbox);
+    if (btnPrev) btnPrev.addEventListener("click", () => openLightbox(currentIndex - 1));
+    if (btnNext) btnNext.addEventListener("click", () => openLightbox(currentIndex + 1));
+
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (lightbox.hidden) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") openLightbox(currentIndex - 1);
+      if (e.key === "ArrowRight") openLightbox(currentIndex + 1);
+    });
+  }
+
+  // Subtle Hero Peel Parallax on Pointer Move (desktop only, respects reduced-motion)
+  const heroStage = document.querySelector(".hero-media");
+  const heroFrame = document.querySelector(".hero-photo-frame");
+  if (heroStage && heroFrame && window.matchMedia("(pointer: fine)").matches) {
+    heroStage.addEventListener("mousemove", (e) => {
+      const rect = heroStage.getBoundingClientRect();
+      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 10;
+      const y = ((e.clientY - rect.top) / rect.height - 0.5) * 10;
+      heroFrame.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+    heroStage.addEventListener("mouseleave", () => {
+      heroFrame.style.transform = "translate3d(0, 0, 0)";
+    });
   }
 
   // Staggered reveal on scroll

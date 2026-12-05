@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const article = document.createElement("article");
     article.className = "menu-item";
     article.dataset.base = baseType;
-    article.style.animationDelay = `${Math.min(index * 28, 320)}ms`;
+    article.style.animationDelay = `${Math.min(index * 26, 300)}ms`;
 
     const header = document.createElement("div");
     header.className = "menu-item-header";
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (pizza.populaire) {
       const badge = document.createElement("span");
       badge.className = "badge-maison";
-      badge.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg> Maison`;
+      badge.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg> Classique`;
       titleWrap.appendChild(badge);
     }
 

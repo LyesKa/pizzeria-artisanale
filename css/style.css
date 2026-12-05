@@ -1,6 +1,6 @@
 /* ==========================================================================
    L'ARTISANALE — Pizzeria à Marseille (Saint-Loup, 13010)
-   Direction artistique : Chaleureuse, méditerranéenne, éditoriale et dynamique
+   Direction artistique : Chaleureuse, méditerranéenne, éditoriale et immersive
    Palette : Beige crème, Terracotta, Brun foncé, Vert olive, Blanc cassé
    ========================================================================== */
 
@@ -17,7 +17,7 @@
   --color-terracotta-soft: rgba(189, 83, 52, 0.11);
 
   --color-brown: #2E1C14;
-  --color-brown-deep: #22130D;
+  --color-brown-deep: #21120C;
   --color-brown-muted: #5C473A;
 
   --color-olive: #4E663B;
@@ -36,14 +36,13 @@
   --radius-lg: 22px;
   --radius-xl: 28px;
 
-  --shadow-soft: 0 16px 38px rgba(46, 28, 20, 0.08);
+  --shadow-soft: 0 18px 42px rgba(46, 28, 20, 0.09);
   --shadow-card: 0 6px 20px rgba(46, 28, 20, 0.055);
-  --shadow-hover: 0 14px 30px rgba(46, 28, 20, 0.11);
+  --shadow-hover: 0 16px 32px rgba(46, 28, 20, 0.12);
 
   --container-max: 1180px;
 }
 
-/* Base & Paper Grain Texture */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -126,7 +125,6 @@ h1, h2, h3, h4 {
   font-weight: 600;
 }
 
-/* Ornamental Eyebrow & Section Dividers */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -146,22 +144,6 @@ h1, h2, h3, h4 {
   height: 2px;
   border-radius: 2px;
   background-color: var(--color-terracotta);
-}
-
-.section-ornament {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  margin-bottom: 1rem;
-  color: var(--color-olive);
-}
-
-.section-ornament::before,
-.section-ornament::after {
-  content: "";
-  height: 1px;
-  width: 34px;
-  background-color: rgba(78, 102, 59, 0.38);
 }
 
 /* Top Warm Strip */
@@ -227,10 +209,10 @@ h1, h2, h3, h4 {
 
 @keyframes pulseDot {
   0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.18); opacity: 0.78; }
+  50% { transform: scale(1.2); opacity: 0.78; }
 }
 
-/* Header & Typographic Emblem */
+/* Header & Scroll Progress Bar */
 .site-header {
   position: sticky;
   top: 0;
@@ -244,6 +226,23 @@ h1, h2, h3, h4 {
 .site-header.is-scrolled {
   background-color: rgba(251, 247, 240, 0.98);
   box-shadow: 0 8px 26px rgba(46, 28, 20, 0.08);
+}
+
+.scroll-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-olive), var(--color-terracotta));
+  transition: width 0.08s linear;
 }
 
 .header-inner {
@@ -281,7 +280,7 @@ h1, h2, h3, h4 {
 }
 
 .brand-logo:hover .brand-mark {
-  transform: rotate(-4deg) scale(1.03);
+  transform: rotate(-5deg) scale(1.04);
 }
 
 .brand-text {
@@ -323,7 +322,6 @@ h1, h2, h3, h4 {
   font-weight: 500;
   padding: 0.5rem 0.85rem;
   border-radius: 999px;
-  position: relative;
 }
 
 .site-nav a:hover {
@@ -343,7 +341,7 @@ h1, h2, h3, h4 {
   gap: 0.75rem;
 }
 
-/* Tactile Buttons */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -439,11 +437,11 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   IMMERSIVE HERO (Editorial Asymmetric Composition)
+   IMMERSIVE HERO (Asymmetric Stage + Interactive Peel Parallax)
    ========================================================================== */
 .hero {
   position: relative;
-  padding: 3.4rem 0 4.6rem;
+  padding: 3.5rem 0 4.8rem;
   background-color: var(--bg-offwhite);
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -451,18 +449,24 @@ h1, h2, h3, h4 {
 
 .hero-bg-botanical {
   position: absolute;
-  right: -40px;
-  top: -30px;
-  width: 340px;
-  height: 340px;
-  color: rgba(78, 102, 59, 0.07);
+  right: -30px;
+  top: -25px;
+  width: 360px;
+  height: 360px;
+  color: rgba(78, 102, 59, 0.08);
   pointer-events: none;
+  animation: gentleSway 9s ease-in-out infinite alternate;
+}
+
+@keyframes gentleSway {
+  from { transform: rotate(-2deg) translateY(0); }
+  to { transform: rotate(2deg) translateY(8px); }
 }
 
 .hero-grid {
   display: grid;
   grid-template-columns: 1.04fr 0.96fr;
-  gap: 3.25rem;
+  gap: 3.35rem;
   align-items: center;
   position: relative;
   z-index: 2;
@@ -492,7 +496,7 @@ h1, h2, h3, h4 {
 }
 
 .hero-title {
-  font-size: clamp(2.6rem, 4.8vw, 4.1rem);
+  font-size: clamp(2.65rem, 4.9vw, 4.15rem);
   line-height: 1.04;
   margin-bottom: 1.15rem;
   letter-spacing: -0.025em;
@@ -504,7 +508,7 @@ h1, h2, h3, h4 {
   font-family: var(--font-editorial);
   font-style: italic;
   font-weight: 600;
-  font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+  font-size: clamp(1.55rem, 2.7vw, 2.22rem);
   line-height: 1.18;
   color: var(--color-terracotta);
   margin-top: 0.45rem;
@@ -538,6 +542,12 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
+  transition: transform 0.22s ease, border-color 0.22s ease;
+}
+
+.hero-mini-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-terracotta);
 }
 
 .hero-mini-icon {
@@ -577,7 +587,7 @@ h1, h2, h3, h4 {
 /* Layered Hero Media Collage */
 .hero-media {
   position: relative;
-  padding: 0.75rem;
+  padding: 0.85rem;
 }
 
 .hero-photo-backdrop {
@@ -586,7 +596,7 @@ h1, h2, h3, h4 {
   background-color: var(--bg-sand);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  transform: rotate(2.2deg);
+  transform: rotate(2.4deg);
   z-index: 1;
 }
 
@@ -599,17 +609,13 @@ h1, h2, h3, h4 {
   border: 4px solid var(--bg-offwhite);
   box-shadow: var(--shadow-soft);
   background-color: var(--color-brown);
+  transition: transform 0.22s ease-out;
 }
 
 .hero-photo-frame img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.hero-photo-frame:hover img {
-  transform: scale(1.03);
 }
 
 .hero-stamp {
@@ -623,7 +629,7 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-md);
   padding: 0.95rem 1.25rem;
   box-shadow: var(--shadow-soft);
-  max-width: 265px;
+  max-width: 270px;
 }
 
 .hero-stamp-tag {
@@ -650,12 +656,12 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   HOUSE RIBBON (Warm Tactile Highlights Band)
+   HOUSE RIBBON
    ========================================================================== */
 .house-ribbon {
   background-color: var(--bg-warm-tint);
   border-bottom: 1px solid var(--border-subtle);
-  padding: 1.35rem 0;
+  padding: 1.45rem 0;
 }
 
 .ribbon-grid {
@@ -696,7 +702,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   SECTIONS & POPULAR SELECTION (With Interactive Base Filter)
+   SECTIONS & POPULAR SELECTION
    ========================================================================== */
 .section {
   padding: 4.8rem 0;
@@ -956,7 +962,146 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   PRACTICAL BANNER (Home Bottom)
+   IMMERSIVE GALLERY WITH LIGHTBOX (Home)
+   ========================================================================== */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.gallery-card {
+  position: relative;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-offwhite);
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-terracotta);
+  box-shadow: var(--shadow-hover);
+}
+
+.gallery-thumb {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.gallery-card:hover .gallery-thumb img {
+  transform: scale(1.06);
+}
+
+.gallery-meta {
+  padding: 0.95rem 1.05rem;
+}
+
+.gallery-meta strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  color: var(--color-brown);
+  margin-bottom: 0.2rem;
+}
+
+.gallery-meta span {
+  display: block;
+  font-size: 0.83rem;
+  color: var(--color-brown-muted);
+}
+
+/* Lightbox Modal */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background-color: rgba(24, 13, 9, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.lightbox-backdrop[hidden] {
+  display: none;
+}
+
+.lightbox-dialog {
+  position: relative;
+  max-width: 860px;
+  width: 100%;
+  background-color: var(--bg-offwhite);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-img {
+  width: 100%;
+  max-height: 66vh;
+  object-fit: cover;
+}
+
+.lightbox-bar {
+  padding: 1.15rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--bg-offwhite);
+}
+
+.lightbox-title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: var(--color-brown);
+  margin: 0;
+}
+
+.lightbox-caption {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--color-brown-muted);
+}
+
+.lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.lb-btn {
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-strong);
+  color: var(--color-brown);
+  border-radius: var(--radius-sm);
+  padding: 0.48rem 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lb-btn:hover {
+  background-color: var(--color-brown);
+  color: var(--bg-offwhite);
+}
+
+/* ==========================================================================
+   PRACTICAL BANNER + PRIVACY-FRIENDLY MAP
    ========================================================================== */
 .practical-banner {
   background-color: var(--color-brown);
@@ -970,18 +1115,6 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow-soft);
   position: relative;
   overflow: hidden;
-}
-
-.practical-banner::after {
-  content: "";
-  position: absolute;
-  right: -60px;
-  bottom: -60px;
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  border: 24px solid rgba(189, 83, 52, 0.14);
-  pointer-events: none;
 }
 
 .practical-banner h2 {
@@ -1033,8 +1166,29 @@ h1, h2, h3, h4 {
   border-bottom: none;
 }
 
+.map-consent-box {
+  margin-top: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-sand);
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.map-consent-box.is-loaded {
+  padding: 0;
+  overflow: hidden;
+}
+
+.map-consent-box iframe {
+  width: 100%;
+  height: 310px;
+  border: 0;
+  display: block;
+}
+
 /* ==========================================================================
-   SUBPAGE HEADER
+   SUBPAGE HEADER & MENU PAGE
    ========================================================================== */
 .page-header {
   background-color: var(--bg-offwhite);
@@ -1055,9 +1209,6 @@ h1, h2, h3, h4 {
   margin: 0;
 }
 
-/* ==========================================================================
-   MENU PAGE (Two-Column Editorial Card + Dynamic Filter & Quick Tags)
-   ========================================================================== */
 .menu-toolbar {
   background-color: var(--bg-offwhite);
   border: 1px solid var(--border-subtle);
@@ -1221,7 +1372,7 @@ h1, h2, h3, h4 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(34, 19, 13, 0.88), rgba(34, 19, 13, 0.25));
+  background: linear-gradient(to top, rgba(33, 18, 12, 0.88), rgba(33, 18, 12, 0.25));
 }
 
 .menu-category-heading {
@@ -1280,7 +1431,7 @@ h1, h2, h3, h4 {
 }
 
 .menu-item:hover {
-  background-color: rgba(233, 222, 201, 0.38);
+  background-color: rgba(233, 222, 201, 0.42);
 }
 
 .menu-item:last-child {
@@ -1465,7 +1616,7 @@ h1, h2, h3, h4 {
 }
 
 /* ==========================================================================
-   HORAIRES & CONTACT
+   HORAIRES, CONTACT & LEGAL PAGES
    ========================================================================== */
 .info-grid-2 {
   display: grid;
@@ -1521,21 +1672,6 @@ h1, h2, h3, h4 {
   color: var(--color-terracotta-dark);
 }
 
-.map-embed-wrap {
-  margin-top: 1.5rem;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background-color: var(--bg-sand);
-}
-
-.map-embed-wrap iframe {
-  width: 100%;
-  height: 310px;
-  border: 0;
-  display: block;
-}
-
 .contact-detail-block {
   padding: 1.2rem 0;
   border-bottom: 1px solid var(--border-subtle);
@@ -1563,9 +1699,6 @@ h1, h2, h3, h4 {
   text-decoration: none;
 }
 
-/* ==========================================================================
-   LEGAL PAGES
-   ========================================================================== */
 .legal-document {
   max-width: 840px;
   background-color: var(--bg-offwhite);
@@ -1701,7 +1834,8 @@ h1, h2, h3, h4 {
   }
 
   .ribbon-grid,
-  .popular-grid {
+  .popular-grid,
+  .gallery-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1754,6 +1888,7 @@ h1, h2, h3, h4 {
 
   .ribbon-grid,
   .popular-grid,
+  .gallery-grid,
   .craft-pillars,
   .hero-info-cards,
   .footer-grid {
@@ -1794,7 +1929,8 @@ h1, h2, h3, h4 {
   }
   .reveal,
   .popular-card,
-  .menu-item {
+  .menu-item,
+  .hero-bg-botanical {
     opacity: 1;
     transform: none;
     animation: none;

@@ -59,6 +59,9 @@
         </button>
       </div>
     </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar"></div>
+    </div>
   </header>
 
   <main id="contenu-principal">
@@ -188,7 +191,7 @@
       <div class="container craft-grid">
         <div class="craft-media-stack reveal">
           <div class="craft-image">
-            <img src="assets/images/atelier-pate.jpg" alt="Préparation artisanale d'une pizza garnie d'ingrédients frais" width="1100" height="750">
+            <img src="assets/images/atelier-pate.jpg" alt="Préparation artisanale d'une pizza garnie d'ingrédients frais" width="1100" height="760">
           </div>
           <div class="craft-quote-card">
             <p>« Une pâte souple, des fromages qui ont du goût et des garnitures franches : c'est tout ce qu'on demande à une vraie pizzeria de quartier. »</p>
@@ -232,12 +235,66 @@
 
     <section class="section">
       <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow">Côté fournil</span>
+            <h2>En images autour du four</h2>
+            <p>Cliquez sur une illustration pour l'agrandir et explorer l'univers de nos préparations artisanales.</p>
+          </div>
+        </div>
+
+        <div class="gallery-grid reveal">
+          <button class="gallery-card" type="button" data-gallery-item data-title="Sortie du four sur pelle en bois" data-caption="Croûte dorée, garniture généreuse et feuilles de basilic ajoutées en finition.">
+            <div class="gallery-thumb">
+              <img src="assets/images/four-cuisson.jpg" alt="Pizza dorée sortie du four sur pelle en bois" width="950" height="660">
+            </div>
+            <div class="gallery-meta">
+              <strong>Sortie du four</strong>
+              <span>Cuisson saisie et bordure dorée</span>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-gallery-item data-title="Base sauce blanche &amp; fromages" data-caption="Crème onctueuse, champignons, mozzarella et emmental fondant.">
+            <div class="gallery-thumb">
+              <img src="assets/images/pizza-blanche.jpg" alt="Illustration de pizza à la sauce blanche et champignons" width="950" height="660">
+            </div>
+            <div class="gallery-meta">
+              <strong>Les bases blanches</strong>
+              <span>15 recettes crémeuses et fromagères</span>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-gallery-item data-title="Base sauce rouge méditerranéenne" data-caption="Sauce tomate cuisinée, olives noires, basilic et fromages fondants.">
+            <div class="gallery-thumb">
+              <img src="assets/images/pizza-rouge.jpg" alt="Illustration de pizza à la sauce rouge et olives noires" width="950" height="660">
+            </div>
+            <div class="gallery-meta">
+              <strong>Les bases rouges</strong>
+              <span>18 recettes traditionnelles à partir de 9,00 €</span>
+            </div>
+          </button>
+
+          <button class="gallery-card" type="button" data-gallery-item data-title="Associations de fromages" data-caption="Mozzarella, emmental, Roquefort, chèvre ou parmesan selon les recettes.">
+            <div class="gallery-thumb">
+              <img src="assets/images/fromages-maison.jpg" alt="Pizza généreusement garnie de fromages fondants" width="950" height="660">
+            </div>
+            <div class="gallery-meta">
+              <strong>L'équilibre des fromages</strong>
+              <span>Douceur et caractère à chaque part</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
         <div class="practical-banner reveal">
           <div>
             <span class="eyebrow" style="color:#ECA68E;">Passer commande ou venir</span>
             <h2>Ouvert du mardi au dimanche, de 11h00 à 23h00</h2>
             <p>
-              Retrouvez-nous au 33 boulevard de Saint-Loup dans le 10e arrondissement de Marseille. Appelez directement la pizzeria pour commander vos pizzas à emporter ou préparer votre passage.
+              Retrouvez-nous au 33 boulevard de Saint-Loup dans le 10e arrondissement de Marseille. Appelez directement la pizzeria pour commander vos pizzas ou préparer votre passage.
             </p>
             <div style="display:flex; flex-wrap:wrap; gap:0.9rem;">
               <a class="btn btn-primary" href="tel:+33413597424">Appeler le 04 13 59 74 24</a>
@@ -264,6 +321,25 @@
         </div>
       </div>
     </section>
+
+    <!-- Lightbox Galerie -->
+    <div class="lightbox-backdrop" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+      <div class="lightbox-dialog">
+        <img class="lightbox-img" src="" alt="">
+        <div class="lightbox-bar">
+          <div>
+            <h3 class="lightbox-title" id="lightbox-title"></h3>
+            <p class="lightbox-caption"></p>
+          </div>
+          <div class="lightbox-controls">
+            <span class="lightbox-counter" style="font-size:0.85rem; color:var(--color-brown-muted); margin-right:0.35rem;"></span>
+            <button class="lb-btn" type="button" data-lb-prev aria-label="Image précédente">‹</button>
+            <button class="lb-btn" type="button" data-lb-next aria-label="Image suivante">›</button>
+            <button class="lb-btn" type="button" data-lb-close aria-label="Fermer l'aperçu">Fermer ×</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
   </main>
 
