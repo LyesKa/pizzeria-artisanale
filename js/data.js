@@ -15,7 +15,7 @@ const MENU_ARTISANALE = {
     pizzas: [
       {
         nom: "MÉDITERRANÉENNE",
-        prix: "12,00 €",
+        prix: "99,00 €",
         ingredients: "Thon, persillade, câpres, mozzarella.",
         populaire: true
       },
