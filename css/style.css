@@ -80,10 +80,11 @@ p { margin: 0 0 1.1rem; max-width: 62ch; }
 
 /* Galerie */
 .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 7rem; grid-auto-flow: dense; gap: 1rem; }
-.g button { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 2px solid var(--espresso); border-radius: 14px; overflow: hidden; background: var(--beige); cursor: zoom-in; transition: transform .3s var(--ease); }
+.g { position: relative; min-height: 0; }
+.g button { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 2px solid var(--espresso); border-radius: 14px; overflow: hidden; background: var(--beige); cursor: zoom-in; transition: transform .3s var(--ease); }
 .g:nth-child(odd) button { border-radius: 14px 40px 14px 14px; }
 .g button:hover { transform: rotate(-1deg) scale(1.015); }
-.g img, .g .art { width: 100%; height: 100%; object-fit: cover; }
+.g img, .g .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .g__cap { position: absolute; left: .6rem; bottom: .6rem; background: var(--ivory); border: 1.5px solid var(--espresso); border-radius: 999px; padding: .15rem .75rem; font: 600 .85rem var(--sans); color: var(--espresso); }
 .g1 { grid-column: span 3; grid-row: span 4; } .g2 { grid-column: span 3; grid-row: span 2; } .g3 { grid-column: span 2; grid-row: span 2; }
 .g4 { grid-column: span 1; grid-row: span 2; } .g5, .g6 { grid-column: span 3; grid-row: span 2; }
