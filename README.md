@@ -4,7 +4,7 @@ Site statique HTML / CSS / JavaScript, prêt pour GitHub Pages.
 
 ## Structure
 
-- `index.html` : page d'accueil
+- `index.html` : page d'accueil du site
 - `css/style.css` : styles et responsive design
 - `js/main.js` : navigation mobile, animations, année automatique
 - `js/data.js` : coordonnées et données faciles à modifier
