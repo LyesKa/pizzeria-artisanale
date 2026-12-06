@@ -6,7 +6,7 @@ Site statique (HTML, CSS, JavaScript natif) prêt pour **GitHub Pages**. Aucun b
 1. Créez un dépôt GitHub (ex. `pizzeria-artisanale`) et envoyez-y **le contenu** de ce dossier (`index.html` doit être à la racine du dépôt).
 2. Dépôt > **Settings > Pages** > Source : *Deploy from a branch* > branche `main`, dossier `/ (root)` > Save.
 3. Au bout d'une minute, le site est en ligne sur `https://VOTRE-PSEUDO.github.io/NOM-DU-DEPOT/`.
-4. **Remplacez l'adresse de base** : cherchez `https://VOTRE-PSEUDO.github.io/pizzeria-artisanale/` dans toutes les pages `index.html`, `robots.txt` et `sitemap.xml`, et remplacez-la par votre vraie URL (ou votre nom de domaine). Cette étape conditionne le SEO et l'aperçu de partage.
+4. L'adresse de base est déjà réglée sur `https://lyeska.github.io/pizzeria-artisanale/` (balises canonical, Open Graph, JSON-LD, `robots.txt`, `sitemap.xml`). Si vous changez de nom de dépôt ou de domaine, remplacez-la dans toutes les pages `index.html`, `robots.txt` et `sitemap.xml`.
 Tous les chemins sont relatifs : le site fonctionne dans un sous-répertoire comme à la racine d'un domaine.
 
 ## Structure
@@ -27,7 +27,7 @@ robots.txt · sitemap.xml · .nojekyll
 - **Horaires** : mardi au dimanche 11h–23h, fermé le lundi. À modifier dans `js/data.js` **et** dans `index.html` (JSON-LD) ; le pied de page est répété dans chaque page.
 - **Depuis 1990 et page « Notre histoire »** : textes rédigés d'après vos indications (ouverture en 1990, savoir-faire de la pâte et des fromages). Vérifiez qu'ils sont exacts : la mention de 1990 apparaît aussi dans le tampon du hero (`js/art.js`).
 - **Livraison** : précisez zone, délais et frais.
-- **Offre du bandeau** (3 pizzas achetées / 1 boisson 1,5 L offerte) : précisez les conditions (sur place, emporter, livraison, dates) ; texte à modifier dans le bloc `.marquee` de `index.html`.
+- **Offre du bandeau** (3 pizzas achetées = 1 boisson 1,5L offerte) : précisez les conditions (sur place, emporter, livraison, dates) ; texte à modifier dans le bloc `.marquee` de `index.html`.
 - **Mentions légales / confidentialité** : champs surlignés « À COMPLÉTER ». Obligatoire avant publication.
 - **Note 4,4/5 et avis** : relevés via Google, à vérifier. Un seul court extrait est affiché, avec sa source.
 

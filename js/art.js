@@ -77,12 +77,12 @@
     s += '<path d="' + blob(100, 100, 76, 0.07, r, 16) + '" fill="' + (rc.base === "cream" ? "#F2E6C4" : "#C4552F") + '"' + S + '/>';
     var sauce = s; s = "";
     /* Fromage : une nappe régulière à l'intérieur de la sauce, légèrement dorée par endroits */
-    s += '<path d="' + blob(100, 100, 69, 0.04, r, 18) + '" fill="#F6E0A0"/>';
-    scatter(rc.cheese * 2, r, 50, 20).forEach(function (p) { s += '<path d="' + blob(p[0], p[1], 9 + r() * 4, 0.3, r, 9) + '" fill="#FBEBB8"/>'; });
-    for (i = 0; i < 12; i++) { var ga = r() * 6.28, gr = Math.sqrt(r()) * 58; s += '<ellipse cx="' + (100 + Math.cos(ga) * gr).toFixed(1) + '" cy="' + (100 + Math.sin(ga) * gr).toFixed(1) + '" rx="3.4" ry="2" fill="#E3B65C" opacity=".45" transform="rotate(' + (r() * 180).toFixed(0) + " " + (100 + Math.cos(ga) * gr).toFixed(1) + " " + (100 + Math.sin(ga) * gr).toFixed(1) + ')"/>'; }
+    s += '<path d="' + blob(100, 100, 55, 0.05, r, 16) + '" fill="#F6E0A0"/>';
+    scatter(rc.cheese + 2, r, 36, 22).forEach(function (p) { s += '<path d="' + blob(p[0], p[1], 8 + r() * 3, 0.3, r, 9) + '" fill="#FBEBB8"/>'; });
+    for (i = 0; i < 12; i++) { var ga = r() * 6.28, gr = Math.sqrt(r()) * 46; s += '<ellipse cx="' + (100 + Math.cos(ga) * gr).toFixed(1) + '" cy="' + (100 + Math.sin(ga) * gr).toFixed(1) + '" rx="3.4" ry="2" fill="#E3B65C" opacity=".45" transform="rotate(' + (r() * 180).toFixed(0) + " " + (100 + Math.cos(ga) * gr).toFixed(1) + " " + (100 + Math.sin(ga) * gr).toFixed(1) + ')"/>'; }
     var cheese = s; s = "";
     rc.items.forEach(function (it) {
-      scatter(it[1], r, 50, it[0] === "mince" ? 6 : 15).forEach(function (p) { s += top[it[0]](p, r); });
+      scatter(it[1], r, 44, it[0] === "mince" ? 6 : 15).forEach(function (p) { s += top[it[0]](p, r); });
     });
     return { crust: crust, sauce: sauce, cheese: cheese, tops: s };
   }
