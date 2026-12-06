@@ -61,14 +61,19 @@
   if (hero) {
     var wrap = document.createElement("div");
     wrap.className = "hero__bits"; wrap.setAttribute("aria-hidden", "true");
-    [["basil", 47, 16, 3.2, .10, 20, .04], ["tomato", 60, 80, 3.4, .16, 0, .06], ["olive", 40, 72, 1.9, .22, 0, .03],
-     ["basil", 90, 10, 2.8, .07, 130, .05], ["olive", 78, 90, 1.7, .12, 0, .03], ["tomato", 8, 82, 2.4, .18, 40, .05]].forEach(function (b, i) {
+    /* [type, x bureau %, y bureau %, x mobile %, y mobile %, taille rem, vitesse, rotation, vitesse rot., masqué sur mobile] */
+    [["basil",  5, 11, 80, 11.5, 3.0, .10,  20, .04, 0],
+     ["basil", 41,  7,  3, 73,   2.6, .07, 130, .05, 0],
+     ["cherry", 30, 87, 12, 79,  2.4, .16,   0, .05, 0],
+     ["olive", 13, 91, 25, 81,   1.7, .20,   0, .03, 0],
+     ["olive", 22, 10, 89, 19,   1.5, .12,   0, .03, 0],
+     ["cherry", 47, 88,  0,  0,  1.9, .18,  25, .04, 1]].forEach(function (b, i) {
       var el = document.createElement("span");
-      el.className = "bit" + (i > 3 ? " bit--lg" : "");
-      el.style.cssText = "left:" + b[1] + "%;top:" + b[2] + "%;--s:" + b[3] + "rem";
-      el.innerHTML = A.bit(b[0], b[5]);
+      el.className = "bit" + (b[9] ? " bit--lg" : "");
+      el.style.cssText = "--bx:" + b[1] + "%;--by:" + b[2] + "%;--bmx:" + b[3] + "%;--bmy:" + b[4] + "%;--s:" + b[5] + "rem";
+      el.innerHTML = A.bit(b[0], b[7]);
       wrap.appendChild(el);
-      bits.push({ el: el, s: b[4], r: b[5], rs: b[6] * 8, mx: (i % 2 ? -1 : 1) * (14 + i * 3) });
+      bits.push({ el: el, s: b[6], r: b[7], rs: b[8] * 8, mx: (i % 2 ? -1 : 1) * (14 + i * 3) });
     });
     hero.appendChild(wrap);
   }

@@ -27,6 +27,7 @@ robots.txt · sitemap.xml · .nojekyll
 - **Horaires** : mardi au dimanche 11h–23h, fermé le lundi. À modifier dans `js/data.js` **et** dans `index.html` (JSON-LD) ; le pied de page est répété dans chaque page.
 - **Depuis 1990 et page « Notre histoire »** : textes rédigés d'après vos indications (ouverture en 1990, savoir-faire de la pâte et des fromages). Vérifiez qu'ils sont exacts : la mention de 1990 apparaît aussi dans le tampon du hero (`js/art.js`).
 - **Livraison** : précisez zone, délais et frais.
+- **Offre du bandeau** (3 pizzas achetées / 1 boisson 1,5 L offerte) : précisez les conditions (sur place, emporter, livraison, dates) ; texte à modifier dans le bloc `.marquee` de `index.html`.
 - **Mentions légales / confidentialité** : champs surlignés « À COMPLÉTER ». Obligatoire avant publication.
 - **Note 4,4/5 et avis** : relevés via Google, à vérifier. Un seul court extrait est affiché, avec sa source.
 
@@ -47,3 +48,4 @@ Les visuels actuels sont des **illustrations SVG** générées par `js/art.js` (
 ## Animations au défilement (js/scroll.js)
 Section épinglée où la pizza se construit (pâte, sauce, fromages, garnitures), hero avec parallaxe et ingrédients flottants, bandeau défilant, titres révélés mot à mot, galerie en cascade avec parallaxe, compteur « 1990 », barre de progression avec mini-pizza, boutons magnétiques (souris), transitions entre pages (navigateurs compatibles). Seules `transform` et `opacity` sont animées, dans une seule boucle `requestAnimationFrame`. Tout est désactivé pour les visiteurs ayant activé « réduire les animations » : le contenu reste alors complet et statique.
 Pour modifier la durée de la section épinglée : `height: 320vh` dans `.js.anim .pin` (`css/style.css`). Pour changer le texte du bandeau : `build`-free, éditez le bloc `.marquee` de `index.html`.
+

@@ -193,13 +193,13 @@ p { margin: 0 0 1.1rem; max-width: 62ch; }
 .btn { translate: var(--mx, 0) var(--my, 0); }
 .hero__pizza { transform: translate3d(var(--px, 0px), var(--ty, 0px), 0) rotate(var(--rot, 0deg)) scale(var(--sc, 1)); }
 .hero__bits { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.bit { position: absolute; width: var(--s, 3rem); will-change: transform; filter: drop-shadow(3px 4px 0 rgba(43, 29, 22, .18)); }
+.bit { position: absolute; left: var(--bx); top: var(--by); width: var(--s, 3rem); will-change: transform; filter: drop-shadow(3px 4px 0 rgba(43, 29, 22, .18)); }
 .progress { position: fixed; left: 0; right: 0; bottom: 0; height: 4px; z-index: 80; pointer-events: none; }
 .progress__bar { height: 100%; background: var(--terra); transform-origin: 0 50%; transform: scaleX(0); }
 .progress__pizza { position: absolute; left: 0; bottom: 4px; width: 26px; height: 26px; will-change: transform; filter: drop-shadow(1px 2px 0 rgba(43, 29, 22, .3)); }
 
-/* Bandeau défilant */
-.marquee-wrap { position: relative; z-index: 3; overflow: hidden; padding: 1.6rem 0; margin-top: -2.4rem; pointer-events: none; }
+/* Bandeau incliné : le fond est mi-ivoire (hero), mi-beige (section suivante), sans bande claire */
+.marquee-wrap { position: relative; z-index: 3; overflow: hidden; padding: 1.4rem 0; background: linear-gradient(to bottom, var(--ivory) 50%, var(--beige) 50%); pointer-events: none; }
 .marquee { margin: 0 -3vw; transform: rotate(-1.3deg); background: var(--espresso); color: var(--ivory); border-block: 2px solid var(--espresso); overflow: hidden; }
 .marquee__row { display: flex; width: max-content; padding: .7rem 0; will-change: transform; }
 .marquee__row--alt { background: var(--terra); }

@@ -47,6 +47,7 @@
   var top = {
     basil: function (p, r) { return '<g' + tr(p, r() * 360) + '><path d="M0-9C7-6 7 6 0 10C-7 6-7-6 0-9Z" fill="#5E6A2E"' + S + '/><path d="M0-6V8" stroke="' + INK + '" stroke-width="1" fill="none"/></g>'; },
     tomato: function (p, r) { return '<g' + tr(p, r() * 360) + '><circle r="7.5" fill="#D2492A"' + S + '/><path d="M-3 0Q0-4 3 0" fill="none" stroke="#F7F0E3" stroke-width="1.3"/></g>'; },
+    cherry: function (p, r) { return '<g' + tr(p, r() * 360) + '><circle r="7.5" fill="#D2352A"' + S + '/><circle cx="-2.5" cy="-2.5" r="1.8" fill="#F7F0E3" opacity=".75"/><path d="M0-7.5C1-11 4-12 6-11" fill="none" stroke="#5E6A2E" stroke-width="1.6" stroke-linecap="round"/></g>'; },
     olive: function (p) { return '<g transform="translate(' + p[0].toFixed(1) + " " + p[1].toFixed(1) + ')"><circle r="4.2" fill="#3E3B1F"' + S + '/><circle r="1.3" fill="#F7F0E3"/></g>'; },
     ham: function (p, r) { return '<path d="' + blob(p[0], p[1], 8, 0.4, r, 8) + '" fill="#E9A5A0"' + S + '/>'; },
     mush: function (p, r) { return '<g' + tr(p, r() * 360) + '><path d="M-8 2A8 8 0 0 1 8 2Z" fill="#EAD9BC"' + S + '/><rect x="-2.5" y="2" width="5" height="5" rx="1.5" fill="#F4EAD3"' + S + '/></g>'; },
@@ -75,10 +76,13 @@
     var crust = s; s = "";
     s += '<path d="' + blob(100, 100, 76, 0.07, r, 16) + '" fill="' + (rc.base === "cream" ? "#F2E6C4" : "#C4552F") + '"' + S + '/>';
     var sauce = s; s = "";
-    scatter(rc.cheese, r, 58, 24).forEach(function (p) { s += '<path d="' + blob(p[0], p[1], 11 + r() * 7, 0.5, r, 9) + '" fill="#F9E7A6" stroke="#E2C676" stroke-width="1.2"/>'; });
+    /* Fromage : une nappe régulière à l'intérieur de la sauce, légèrement dorée par endroits */
+    s += '<path d="' + blob(100, 100, 69, 0.04, r, 18) + '" fill="#F6E0A0"/>';
+    scatter(rc.cheese * 2, r, 50, 20).forEach(function (p) { s += '<path d="' + blob(p[0], p[1], 9 + r() * 4, 0.3, r, 9) + '" fill="#FBEBB8"/>'; });
+    for (i = 0; i < 12; i++) { var ga = r() * 6.28, gr = Math.sqrt(r()) * 58; s += '<ellipse cx="' + (100 + Math.cos(ga) * gr).toFixed(1) + '" cy="' + (100 + Math.sin(ga) * gr).toFixed(1) + '" rx="3.4" ry="2" fill="#E3B65C" opacity=".45" transform="rotate(' + (r() * 180).toFixed(0) + " " + (100 + Math.cos(ga) * gr).toFixed(1) + " " + (100 + Math.sin(ga) * gr).toFixed(1) + ')"/>'; }
     var cheese = s; s = "";
     rc.items.forEach(function (it) {
-      scatter(it[1], r, 62, it[0] === "mince" ? 6 : 15).forEach(function (p) { s += top[it[0]](p, r); });
+      scatter(it[1], r, 50, it[0] === "mince" ? 6 : 15).forEach(function (p) { s += top[it[0]](p, r); });
     });
     return { crust: crust, sauce: sauce, cheese: cheese, tops: s };
   }

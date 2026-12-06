@@ -24,7 +24,7 @@
 
   .hero { align-items: flex-start; }
   .hero__art { right: -28vw; top: auto; bottom: -22vw; width: 96vw; transform: none; }
-  .stamp { left: 22%; bottom: 52%; width: 5.5rem; }
+  .stamp { left: -26%; bottom: 20%; width: 5.5rem; }
   .hero__content { margin-left: 0; }
   .history, .reviews, .contact, .hours-page, .band, .menu-cols { grid-template-columns: 1fr; }
   .history__art { min-height: 24rem; }
@@ -34,7 +34,8 @@
   .js.anim .pin__step { text-align: center; }
   .pin__step p { margin-inline: auto; }
   .bit--lg { display: none; }
-  .marquee-wrap { margin-top: -1.6rem; padding: 1.2rem 0; }
+  .marquee-wrap { padding: 1.1rem 0; }
+  .bit { left: var(--bmx); top: var(--bmy); }
   .footer__grid { grid-template-columns: 1fr 1fr; }
   .footer__grid > :first-child { grid-column: 1 / -1; }
 }
