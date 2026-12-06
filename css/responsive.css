@@ -30,7 +30,7 @@
   .history, .reviews, .contact, .hours-page, .band, .menu-cols { grid-template-columns: 1fr; }
   .history__art { min-height: 24rem; }
   .pin__inner { grid-template-columns: 1fr; gap: 1.2rem; text-align: center; }
-  .pin__art svg { width: min(78vw, 42svh); }
+  .pin__art svg, .pin__photos { width: min(78vw, 42svh); }
   .pin__dots { justify-content: center; }
   .js.anim .pin__step { text-align: center; }
   .pin__step p { margin-inline: auto; }

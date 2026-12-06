@@ -17,8 +17,13 @@
 
   /* ---- Pizza en couches (section épinglée) ---- */
   var pin = $("#pin"), pinSvg = $("#pinSvg");
-  var L = {};
-  if (pin && pinSvg) {
+  var L = {}, S = window.SITE || {};
+  var shots = ((S.photos && S.photos.build) || []).filter(Boolean), photoMode = false, shotImgs = [], shotBox = null;
+  if (pin && pinSvg && shots.length >= 2) {
+    photoMode = true;
+    $(".pin__art").innerHTML = '<div class="pin__photos" id="pinPhotos">' + shots.map(function (src) { return '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async">'; }).join("") + "</div>";
+    shotBox = $("#pinPhotos"); shotImgs = $$("img", shotBox);
+  } else if (pin && pinSvg) {
     var parts = A.parts("italienne");
     L.crust = $("#pinCrust"); L.sauce = $("#pinSauce"); L.cheese = $("#pinCheese"); L.tops = $("#pinTops");
     L.crust.innerHTML = parts.crust; L.sauce.innerHTML = parts.sauce; L.cheese.innerHTML = parts.cheese; L.tops.innerHTML = parts.tops;
@@ -108,9 +113,14 @@
     var r = pin.getBoundingClientRect();
     if (r.bottom < -vh * 0.2 || r.top > vh * 1.2) return;
     var p = clamp(-r.top / (r.height - vh), 0, 1);
+    if (photoMode) {
+      shotImgs.forEach(function (im, i) { if (i) im.style.opacity = ease((p - (i / shotImgs.length) * 0.85) / 0.12).toFixed(3); });
+      shotBox.style.transform = "rotate(" + (p * 60).toFixed(1) + "deg)";
+    } else {
     layer(L.crust, p / 0.16, 0.6); layer(L.sauce, (p - 0.18) / 0.2, 0.2);
     layer(L.cheese, (p - 0.42) / 0.2, 0.5); layer(L.tops, (p - 0.66) / 0.22, 0.4);
     pinSvg.style.transform = "rotate(" + (p * 150).toFixed(1) + "deg) scale(" + (0.92 + 0.08 * ease(p / 0.3)).toFixed(3) + ")";
+    }
     var s = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
     if (s !== cur) { cur = s; steps.forEach(function (el, i) { el.classList.toggle("is-active", i === s); }); dots.forEach(function (el, i) { el.classList.toggle("is-active", i === s); }); }
   }

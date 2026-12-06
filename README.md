@@ -49,3 +49,9 @@ Les visuels actuels sont des **illustrations SVG** générées par `js/art.js` (
 Section épinglée où la pizza se construit (pâte, sauce, fromages, garnitures), hero avec parallaxe et ingrédients flottants, bandeau défilant, titres révélés mot à mot, galerie en cascade avec parallaxe, compteur « 1990 », barre de progression avec mini-pizza, boutons magnétiques (souris), transitions entre pages (navigateurs compatibles). Seules `transform` et `opacity` sont animées, dans une seule boucle `requestAnimationFrame`. Tout est désactivé pour les visiteurs ayant activé « réduire les animations » : le contenu reste alors complet et statique.
 Pour modifier la durée de la section épinglée : `height: 320vh` dans `.js.anim .pin` (`css/style.css`). Pour changer le texte du bandeau : `build`-free, éditez le bloc `.marquee` de `index.html`.
 
+
+## Vraies photos pour l'accueil
+Dans `js/data.js`, bloc `photos` :
+- `hero` : une photo de pizza vue de dessus (carrée, pizza centrée, qui remplit le cadre). Elle remplace la pizza dessinée qui tourne.
+- `build` : 2 à 4 photos de la même pizza vue de dessus, avec exactement le même cadrage : pâte seule, avec sauce, avec fromage, finie. Elles se superposent au fil du défilement.
+Format conseillé : WebP carré, ≈ 1200 px, moins de 200 Ko chacune, dans `assets/images/`. Tant que les champs sont vides, les illustrations restent affichées.

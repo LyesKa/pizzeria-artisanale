@@ -21,6 +21,16 @@ window.SITE = {
     { day: "Dimanche", dow: 0, open: "11:00", close: "23:00" }
   ],
 
+  /* ---------- PHOTOS DE L'ACCUEIL ----------
+     Tant que les champs valent null, des illustrations dessinées sont affichées.
+     hero  : photo de pizza vue de dessus, carrée, pizza centrée et remplissant le cadre (ex. "assets/images/hero-pizza.webp").
+     build : 2 à 4 photos vue de dessus, MÊME cadrage, dans l'ordre : pâte seule, avec sauce, avec fromage, pizza finie
+             (ex. ["assets/images/pate.webp", "assets/images/sauce.webp", "assets/images/fromage.webp", "assets/images/finie.webp"]). */
+  photos: {
+    hero: null,
+    build: []
+  },
+
   /* ---------- CARTE ----------
      Une ligne par pizza : { name, desc, price }. desc peut rester vide "".
      Pour ajouter une pizza, copier une ligne. Pour une catégorie, copier un bloc { id, title, items }.

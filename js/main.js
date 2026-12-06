@@ -9,7 +9,7 @@
 
   /* ---- Hero : pizza dessinée, tampon, rotation au défilement ---- */
   var hp = $("#heroPizza"), st = $("#heroStamp");
-  if (hp) hp.innerHTML = '<div class="hero__spin">' + A.pizza("italienne") + "</div>";
+  if (hp) hp.innerHTML = '<div class="hero__spin">' + (S.photos && S.photos.hero ? '<img class="photo-round" src="' + esc(S.photos.hero) + '" alt="" width="860" height="860" decoding="async" fetchpriority="high">' : A.pizza("italienne")) + "</div>";
   if (st) st.innerHTML = A.stamp();
 
   /* ---- Illustrations des sections ---- */
