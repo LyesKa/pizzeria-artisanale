@@ -27,7 +27,7 @@ window.SITE = {
      build : 2 à 4 photos vue de dessus, MÊME cadrage, dans l'ordre : pâte seule, avec sauce, avec fromage, pizza finie
              (ex. ["assets/images/pate.webp", "assets/images/sauce.webp", "assets/images/fromage.webp", "assets/images/finie.webp"]). */
   photos: {
-    hero: null,
+    hero: "assets/images/hero-pizza.webp",
     build: []
   },
 
