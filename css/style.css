@@ -74,7 +74,7 @@ p { margin: 0 0 1.1rem; max-width: 62ch; }
 .hero__art { position: absolute; z-index: 1; right: -8vw; top: calc(50% + var(--hh) / 2); width: min(52vw, 500px, calc(100svh - var(--hh) - 3rem)); aspect-ratio: 1; transform: translateY(-50%); }
 .hero__pizza { width: 100%; height: 100%; transform: rotate(var(--rot, 0deg)); filter: drop-shadow(10px 14px 0 rgba(43, 29, 22, .16)); }
 .hero__spin { width: 100%; height: 100%; }
-.stamp { position: absolute; left: -22%; bottom: 2%; width: clamp(6.5rem, 12vw, 9.5rem); }
+.stamp { position: absolute; left: -40%; bottom: 2%; width: clamp(6.5rem, 12vw, 9.5rem); }
 .stamp__svg { width: 100%; height: auto; }
 .status { display: flex; align-items: center; gap: .6rem; font-weight: 700; margin: 0; }
 .status__dot { width: .8rem; height: .8rem; border-radius: 50%; background: var(--terra); border: 2px solid var(--espresso); flex: none; }
