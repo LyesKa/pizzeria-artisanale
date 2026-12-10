@@ -71,7 +71,7 @@ p { margin: 0 0 1.1rem; max-width: 62ch; }
 .hero__lead { font-size: 1.2rem; max-width: 34rem; }
 .hero__lead_bis { font-size: 1.0rem; max-width: 34rem; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.8rem 0 1.4rem; }
-.hero__art { position: absolute; z-index: 1; right: -8vw; top: calc(50% + var(--hh) / 2); width: min(64vw, 860px, calc(100svh - var(--hh) - 3rem)); aspect-ratio: 1; transform: translateY(-50%); }
+.hero__art { position: absolute; z-index: 1; right: -8vw; top: calc(50% + var(--hh) / 2); width: min(52vw, 860px, calc(100svh - var(--hh) - 3rem)); aspect-ratio: 1; transform: translateY(-50%); }
 .hero__pizza { width: 100%; height: 100%; transform: rotate(var(--rot, 0deg)); filter: drop-shadow(10px 14px 0 rgba(43, 29, 22, .16)); }
 .hero__spin { width: 100%; height: 100%; }
 .stamp { position: absolute; left: -22%; bottom: 2%; width: clamp(6.5rem, 12vw, 9.5rem); }
